@@ -170,3 +170,16 @@ input.bad{border-color:#ff5d5d}
 .strip .here{color:var(--acc);font-weight:700}
 .strip .tagx{margin-left:2px;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 8px}
 @media (max-width:600px){.strip .tagx{display:none}}
+
+/* ===== NFX motion: page wipe (shared with the portfolio) + intro/scroll reveal ===== */
+html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;visibility:hidden;
+  background:linear-gradient(90deg,#141518 0%,#1b1d21 78%,#ff7a3d 93%,#ffb347 100%);transform:translateX(-101%)}
+html.wipe-go::after{visibility:visible;pointer-events:auto;animation:nfxWipeIn .6s cubic-bezier(.77,0,.18,1) forwards}
+html.wipe-in::after{visibility:visible;transform:none}
+html.wipe-in.wipe-out::after{animation:nfxWipeOut .75s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes nfxWipeIn{from{transform:translateX(-101%)}to{transform:translateX(0)}}
+@keyframes nfxWipeOut{from{transform:translateX(0)}to{transform:translateX(101%)}}
+.fx{opacity:0;transform:translateY(22px) scale(.97);
+  transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--fxd,0s)}
+.fx.fx-on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html::after{display:none}.fx{opacity:1;transform:none;transition:none}}
