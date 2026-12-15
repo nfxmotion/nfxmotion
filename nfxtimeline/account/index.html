@@ -7,7 +7,7 @@ if (/\/account$/i.test(location.pathname)) location.replace(location.pathname + 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>NFX Timeline — My License</title>
-<link rel="icon" href="../img/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="../img/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/style.css"><script>try{if(sessionStorage.getItem("nfxWipe"))document.documentElement.classList.add("wipe-in")}catch(e){}</script>
 <style>
 .acc{max-width:760px;padding-top:48px;padding-bottom:96px}
 .acc .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin:0 0 20px}
@@ -212,5 +212,5 @@ if (/\/account$/i.test(location.pathname)) location.replace(location.pathname + 
   $("logout").onclick = () => { cred = null; $("panel").classList.add("hidden"); $("login").classList.remove("hidden"); $("key").value = ""; };
 })();
 </script>
-</body>
+<script src="../js/fx.js"></script></body>
 </html>
