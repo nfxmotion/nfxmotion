@@ -74,6 +74,18 @@
   .ld-inner{text-align:center}
   .ld-name{font-weight:800;font-style:italic;color:var(--gold);
     font-size:clamp(1.6rem,5vw,3rem)}
+  /* NFX Motion logo (images/nfxmotion-logo.png is a white-on-transparent mask, painted with an orange gradient) */
+  .nfx-logo{display:block;aspect-ratio:712/465;
+    background:linear-gradient(120deg,#ff6a2b 0%,#ff7a3d 25%,#ffb347 50%,#ff7a3d 75%,#ff6a2b 100%);background-size:220% 100%;
+    -webkit-mask:url(images/nfxmotion-logo.png) center/contain no-repeat;mask:url(images/nfxmotion-logo.png) center/contain no-repeat;
+    animation:nfxLogoShine 7s ease-in-out infinite alternate}
+  @keyframes nfxLogoShine{from{background-position:0% 50%}to{background-position:100% 50%}}
+  .ld-name.nfx-logo{width:clamp(110px,22vw,190px);margin:0 auto}
+  .name.has-logo{display:block;margin:.1em auto .25em;font-size:0;line-height:0}
+  .name.has-logo .nfx-logo{width:clamp(220px,46vw,520px);margin:0 auto;filter:drop-shadow(0 10px 30px rgba(255,122,61,.18));
+    opacity:0;transform:translateY(34px) scale(.94);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .ready .name.has-logo .nfx-logo{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.nfx-logo{animation:none}.name.has-logo .nfx-logo{opacity:1;transform:none;transition:none}}
   .ld-count{margin-top:.6em;font-weight:300;font-size:clamp(.9rem,1.6vw,1.1rem);
     font-variant-numeric:tabular-nums;color:var(--soft)}
   .ld-bar{margin:14px auto 0;width:min(240px,60vw);height:1px;background:rgba(255,255,255,.15);overflow:hidden}
@@ -431,7 +443,7 @@
 
 <div id="loader" aria-hidden="true">
   <div class="ld-inner">
-    <div class="ld-name">NFX Motion</div>
+    <div class="ld-name nfx-logo" role="img" aria-label="NFX Motion"></div>
     <div class="ld-bar"><i id="ldBar"></i></div>
     <div class="ld-count" id="ldCount">00</div>
   </div>
@@ -452,7 +464,7 @@
 
 <header class="hero" id="top">
   <div class="hello fade d1" data-i18n="hello">Welcome To</div>
-  <h1 class="name" id="name" data-cursor="name" aria-label="NFX Motion">NFX Motion</h1>
+  <h1 class="name has-logo" id="name" aria-label="NFX Motion"><span class="nfx-logo" role="img" aria-label="NFX Motion"></span></h1>
   <div class="portfolio fade d2" data-i18n="portfolio">Portfolio</div>
   <p class="intro fade d3" data-i18n-html="intro">Hi, I'm Yaman — known as <em>NFX Motion</em>.<br>
     Motion Graphics Designer · Video Editor · 3D Animator · AI Filmmaker.</p>
@@ -576,6 +588,7 @@
   /* ================= Name: letters that roll into another font ================= */
   var nameEl = document.getElementById('name');
   (function(){
+    if (!nameEl || nameEl.classList.contains('has-logo')) return;   /* the name is now the NFX Motion logo image */
     var txt = nameEl.textContent, html = '', i = 0;
     for (var k = 0; k < txt.length; k++){
       var c = txt[k];
