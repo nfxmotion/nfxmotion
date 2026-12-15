@@ -172,13 +172,17 @@ input.bad{border-color:#ff5d5d}
 @media (max-width:600px){.strip .tagx{display:none}}
 
 /* ===== NFX motion: page wipe (shared with the portfolio) + intro/scroll reveal ===== */
-html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;visibility:hidden;
-  background:linear-gradient(90deg,#141518 0%,#1b1d21 78%,#ff7a3d 93%,#ffb347 100%);transform:translateX(-101%)}
-html.wipe-go::after{visibility:visible;pointer-events:auto;animation:nfxWipeIn .6s cubic-bezier(.77,0,.18,1) forwards}
+html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;visibility:hidden;background:#141518;
+  box-shadow:2px 0 0 #ff8a3d,-2px 0 0 #ff8a3d,0 0 26px 3px rgba(255,122,61,.35);transform:translateX(-103%);will-change:transform}
+html.wipe-go::after{visibility:visible;pointer-events:auto;animation:nfxWipeIn .42s cubic-bezier(.65,0,.35,1) forwards}
+html.wipe-go.wipe-rev::after{animation-name:nfxWipeInR}
 html.wipe-in::after{visibility:visible;transform:none}
-html.wipe-in.wipe-out::after{animation:nfxWipeOut .75s cubic-bezier(.77,0,.18,1) forwards}
-@keyframes nfxWipeIn{from{transform:translateX(-101%)}to{transform:translateX(0)}}
-@keyframes nfxWipeOut{from{transform:translateX(0)}to{transform:translateX(101%)}}
+html.wipe-in.wipe-out::after{animation:nfxWipeOut .5s cubic-bezier(.65,0,.35,1) forwards}
+html.wipe-in.wipe-out.wipe-rev::after{animation-name:nfxWipeOutR}
+@keyframes nfxWipeIn{from{transform:translateX(-103%)}to{transform:translateX(0)}}
+@keyframes nfxWipeInR{from{transform:translateX(103%)}to{transform:translateX(0)}}
+@keyframes nfxWipeOut{from{transform:translateX(0)}to{transform:translateX(103%)}}
+@keyframes nfxWipeOutR{from{transform:translateX(0)}to{transform:translateX(-103%)}}
 .fx{opacity:0;transform:translateY(22px) scale(.97);
   transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--fxd,0s)}
 .fx.fx-on{opacity:1;transform:none}
