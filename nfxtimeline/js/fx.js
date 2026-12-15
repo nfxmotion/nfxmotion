@@ -8,17 +8,17 @@
 
   /* ---------- arriving: uncover the page ---------- */
   try { sessionStorage.removeItem('nfxWipe'); } catch (e) {}
+  /* uncover as soon as the page is built (this script runs at the end of <body>);
+     waiting for "load" made it hang, because "load" waits for every video */
   if (root.classList.contains('wipe-in')) {
-    var uncover = function () {
+    setTimeout(function () {
       root.classList.add('wipe-out');
-      setTimeout(function () { root.classList.remove('wipe-in', 'wipe-out'); }, 800);
-    };
-    if (d.readyState === 'complete') setTimeout(uncover, 60);
-    else { window.addEventListener('load', function () { setTimeout(uncover, 60); }); setTimeout(uncover, 1200); }
+      setTimeout(function () { root.classList.remove('wipe-in', 'wipe-out', 'wipe-rev'); }, 560);
+    }, 30);
   }
   /* back/forward cache: never leave the cover on */
   window.addEventListener('pageshow', function (e) {
-    if (e.persisted) root.classList.remove('wipe-go', 'wipe-in', 'wipe-out');
+    if (e.persisted) root.classList.remove('wipe-go', 'wipe-in', 'wipe-out', 'wipe-rev');
   });
 
   /* ---------- leaving: cover, then go ---------- */
@@ -31,9 +31,12 @@
     var toStore = /\/nfxtimeline(\/|$)/i.test(u.pathname);
     if (toStore === isStore) return;           /* only between the two sites */
     e.preventDefault();
-    try { sessionStorage.setItem('nfxWipe', '1'); } catch (x) {}
+    /* to the store: left -> right ("f"); back to the portfolio: right -> left ("r") */
+    var dir = toStore ? 'f' : 'r';
+    try { sessionStorage.setItem('nfxWipe', dir); } catch (x) {}
+    root.classList.toggle('wipe-rev', dir === 'r');
     root.classList.add('wipe-go');
-    setTimeout(function () { location.href = u.href; }, 620);
+    setTimeout(function () { location.href = u.href; }, 400);
   });
 
   if (!isStore || reduce) return;
@@ -47,7 +50,7 @@
     });
   }
   var q = function (s) { return Array.prototype.slice.call(d.querySelectorAll(s)); };
-  var wait = root.classList.contains('wipe-in') ? 0.35 : 0;
+  var wait = root.classList.contains('wipe-in') ? 0.2 : 0;
 
   /* above the fold: plays right away, one after another */
   var intro = q('.strip, .nav, .hero-logo, .hero .eyebrow, .hero h1, .hero .lead, .hero-cta, .hero .social, .hero-video');
