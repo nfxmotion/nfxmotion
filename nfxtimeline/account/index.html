@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* .../account without the last "/" would break the relative links */
+if (/\/account$/i.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NFX Timeline — My License</title>
+<link rel="icon" href="../img/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/style.css">
+<style>
+.acc{max-width:760px;padding-top:48px;padding-bottom:96px}
+.acc .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin:0 0 20px}
+.acc label{display:block;font-size:14px;color:var(--muted);margin:0 0 6px}
+.acc input[type=text],.acc input[type=email]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);font:15px var(--font);padding:12px 14px;margin:0 0 14px}
+.acc input:focus{outline:none;border-color:var(--acc)}
+.acc .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.acc .err{color:#ff6b6b;margin:10px 0 0}
+.acc .okmsg{color:var(--ok);margin:10px 0 0}
+.acc dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:0}
+.acc dt{color:var(--muted)} .acc dd{margin:0}
+.acc table{width:100%;border-collapse:collapse;font-size:14px}
+.acc th,.acc td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.acc th{color:var(--muted);font-weight:500}
+.acc .st-active{color:var(--ok)} .acc .st-off{color:#ff6b6b}
+.acc .dl-btns{display:flex;gap:10px;flex-wrap:wrap}
+.acc textarea{width:100%;min-height:90px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);font:13px monospace;padding:12px}
+.acc details summary{cursor:pointer;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap strip-in"><a href="../../">&larr; NFX Motion</a><span class="sep">/</span><span class="here">NFX Timeline</span><span class="tagx">Blender add-on</span></div></div>
+<header class="nav"><div class="wrap nav-in"><a class="logo" href="../index.html"><img src="../img/logo.svg" alt="NFX Timeline"></a><nav><a href="../index.html">Home</a><a href="../index.html#faq">FAQ</a><a class="btn btn-sm" href="../index.html#buy">Buy now</a></nav></div></header>
+
+<main class="wrap acc">
+  <h2>My License</h2>
+  <p class="sub">Enter your license key and the e-mail you bought with. Here you can download the add-on for your Blender version, see your computers and free a seat.</p>
+
+  <form id="login" class="box" autocomplete="on">
+    <label for="key">License key</label>
+    <input type="text" id="key" name="key" placeholder="NFX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required>
+    <label for="email">Purchase e-mail</label>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+    <div class="row"><button class="btn" type="submit" id="go">Open my license</button>
+      <a href="#" id="forgot" class="muted small">Lost your key?</a></div>
+    <p class="err hidden" id="loginErr"></p>
+  </form>
+
+  <form id="resend" class="box hidden">
+    <h3>Lost your key?</h3>
+    <p class="muted small">We'll e-mail every active key bought with this address.</p>
+    <label for="remail">Purchase e-mail</label>
+    <input type="email" id="remail" required>
+    <button class="btn btn-sm" type="submit">Send my key</button>
+    <p class="okmsg hidden" id="resendMsg"></p>
+  </form>
+
+  <div id="panel" class="hidden">
+    <div class="box">
+      <h3>Your license</h3>
+      <dl>
+        <dt>Package</dt><dd id="tier"></dd>
+        <dt>Status</dt><dd id="status"></dd>
+        <dt>Bought</dt><dd id="created"></dd>
+        <dt>Computers</dt><dd id="seats"></dd>
+        <dt>Latest version</dt><dd id="latest"></dd>
+      </dl>
+    </div>
+
+    <div class="box">
+      <h3>Download</h3>
+      <p class="muted small">Pick your Blender version. Then in Blender: Edit &gt; Preferences &gt; Get Extensions &gt; ⌄ &gt; Install from Disk, and activate your key in the 3D View: N panel &gt; NFX &gt; License.</p>
+      <div class="dl-btns" id="dl"></div>
+      <p class="err hidden" id="dlErr"></p>
+    </div>
+
+    <div class="box">
+      <h3>Your computers</h3>
+      <p class="muted small">Your key works on 2 computers. To move it to a new one, remove an old one here; it stops at its next check.</p>
+      <table><thead><tr><th>Computer</th><th>Blender</th><th>First used</th><th>Last check</th><th></th></tr></thead><tbody id="devices"></tbody></table>
+      <p class="muted small hidden" id="noDev">No computer is using this key yet.</p>
+      <p class="okmsg hidden" id="devMsg"></p><p class="err hidden" id="devErr"></p>
+    </div>
+
+    <div class="box hidden" id="upBox">
+      <h3>Upgrade</h3>
+      <p class="muted small">You only pay the difference, and your key stays the same.</p>
+      <ul id="ups"></ul>
+      <p class="muted small">To upgrade, write to <a class="mailto" href="#"></a> with your key.</p>
+    </div>
+
+    <div class="box">
+      <details>
+        <summary>Computer without internet?</summary>
+        <p class="muted small">In Blender open N panel &gt; NFX &gt; NFX License &gt; Offline activation, copy the Device ID and paste it here. Paste the text you get back into "License text". This uses one of your 2 seats.</p>
+        <label for="devid">Device ID</label>
+        <input type="text" id="devid" autocomplete="off" spellcheck="false">
+        <label for="devname">Computer name (optional)</label>
+        <input type="text" id="devname" autocomplete="off">
+        <button class="btn btn-sm" id="offBtn" type="button">Get license text</button>
+        <p class="err hidden" id="offErr"></p>
+        <textarea id="offTok" class="hidden" readonly></textarea>
+      </details>
+    </div>
+
+    <button class="btn btn-ghost btn-sm" id="logout" type="button">Close</button>
+  </div>
+
+  <p class="muted small">Need help? <a class="mailto" href="#"></a></p>
+</main>
+
+<script src="../js/data.js"></script>
+<script>
+(function(){
+  const API = NFX.licenseApi;
+  const $ = id => document.getElementById(id);
+  const TIERS = {basic:"Basic", pro:"Pro", full:"Full"};
+  let cred = null;
+
+  document.querySelectorAll(".mailto").forEach(a => { a.href = "mailto:" + NFX.supportEmail; a.textContent = NFX.supportEmail; });
+
+  function show(el, text){ el.textContent = text || ""; el.classList.toggle("hidden", !text); }
+  function fmt(d){ if(!d) return "—"; const t = new Date(typeof d === "number" && d < 1e12 ? d*1000 : d); return isNaN(t) ? String(d) : t.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}); }
+  async function call(path, body){
+    try{
+      const r = await fetch(API + path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+      const d = await r.json().catch(() => ({ok:false, message:"The license server sent an unexpected answer. Please try again."}));
+      return d;
+    }catch(e){ return {ok:false, message:"Can't reach the license server. Check your connection and try again."}; }
+  }
+
+  // prefill from the link in the license e-mail (?key=...&email=...)
+  const q = new URLSearchParams(location.search);
+  if (q.get("key")) $("key").value = q.get("key");
+  if (q.get("email")) $("email").value = q.get("email");
+
+  async function load(){
+    const d = await call("/v1/license/lookup", cred);
+    if (!d.ok){ show($("loginErr"), d.message || "Key or e-mail not found."); return false; }
+    show($("loginErr"), "");
+    $("tier").textContent = TIERS[d.tier] || d.tier;
+    const active = d.status === "active";
+    $("status").innerHTML = ""; const s = document.createElement("span");
+    s.className = active ? "st-active" : "st-off"; s.textContent = active ? "Active" : (d.status || "Off"); $("status").append(s);
+    $("created").textContent = fmt(d.created);
+    const used = (d.devices||[]).length; $("seats").textContent = used + " of " + (d.seats||2) + " in use";
+    $("latest").textContent = d.latest || "—";
+
+    const dl = $("dl"); dl.innerHTML = "";
+    (d.blender_versions||[]).slice().reverse().forEach(v => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn btn-sm"; b.textContent = "Blender " + v;
+      b.disabled = !active; b.onclick = () => download(v, b); dl.append(b);
+    });
+    show($("dlErr"), active ? "" : "This license is turned off, so downloads are closed.");
+
+    const tb = $("devices"); tb.innerHTML = "";
+    (d.devices||[]).forEach(dev => {
+      const tr = document.createElement("tr");
+      [dev.name || "Computer", dev.blender || "—", fmt(dev.first), fmt(dev.last)].forEach(t => { const td = document.createElement("td"); td.textContent = t; tr.append(td); });
+      const td = document.createElement("td"); const b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn-ghost btn-sm"; b.textContent = "Remove";
+      b.onclick = () => removeDev(dev, b); td.append(b); tr.append(td); tb.append(tr);
+    });
+    $("noDev").classList.toggle("hidden", used > 0);
+
+    const ups = d.upgrades || []; $("upBox").classList.toggle("hidden", !ups.length || !active);
+    $("ups").innerHTML = ""; ups.forEach(u => { const li = document.createElement("li"); li.textContent = (TIERS[u.tier]||u.tier) + " — $" + u.price; $("ups").append(li); });
+    return true;
+  }
+
+  $("login").onsubmit = async e => {
+    e.preventDefault();
+    cred = {key: $("key").value.trim(), email: $("email").value.trim()};
+    $("go").disabled = true; $("go").textContent = "Opening…";
+    const ok = await load();
+    $("go").disabled = false; $("go").textContent = "Open my license";
+    if (ok){ $("login").classList.add("hidden"); $("resend").classList.add("hidden"); $("panel").classList.remove("hidden"); }
+  };
+
+  async function download(v, b){
+    const t = b.textContent; b.disabled = true; b.textContent = "Preparing…"; show($("dlErr"), "");
+    const d = await call("/v1/license/download", Object.assign({blender:v}, cred));
+    b.disabled = false; b.textContent = t;
+    if (!d.ok){ show($("dlErr"), d.message); return; }
+    const a = document.createElement("a"); a.href = API + d.url; if (d.file) a.download = d.file;
+    document.body.append(a); a.click(); a.remove();
+  }
+
+  async function removeDev(dev, b){
+    if (!confirm("Remove \"" + (dev.name || "this computer") + "\" from your license? It stops working there at its next check.")) return;
+    b.disabled = true; show($("devMsg"), ""); show($("devErr"), "");
+    const d = await call("/v1/license/remove-device", Object.assign({ref: dev.ref}, cred));
+    if (!d.ok){ b.disabled = false; show($("devErr"), d.message); return; }
+    await load(); show($("devMsg"), d.message || "Computer removed.");
+  }
+
+  $("offBtn").onclick = async () => {
+    const dev = $("devid").value.trim(); show($("offErr"), ""); $("offTok").classList.add("hidden");
+    if (!dev){ show($("offErr"), "Paste the Device ID from the add-on first."); return; }
+    const d = await call("/v1/license/offline", Object.assign({device: dev, device_name: $("devname").value.trim()}, cred));
+    if (!d.ok){ show($("offErr"), d.message); return; }
+    $("offTok").value = d.token; $("offTok").classList.remove("hidden"); $("offTok").select();
+    load();
+  };
+
+  $("forgot").onclick = e => { e.preventDefault(); $("resend").classList.toggle("hidden"); $("remail").value = $("email").value; };
+  $("resend").onsubmit = async e => {
+    e.preventDefault();
+    const d = await call("/v1/license/resend", {email: $("remail").value.trim()});
+    show($("resendMsg"), d.message || "If this e-mail bought a license, the key is on its way.");
+  };
+  $("logout").onclick = () => { cred = null; $("panel").classList.add("hidden"); $("login").classList.remove("hidden"); $("key").value = ""; };
+})();
+</script>
+</body>
+</html>
