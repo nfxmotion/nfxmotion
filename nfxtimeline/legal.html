@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFX Timeline — Terms, Privacy & Refunds</title>
+<link rel="icon" href="img/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="strip"><div class="wrap strip-in"><a href="../">&larr; NFX Motion</a><span class="sep">/</span><span class="here">NFX Timeline</span><span class="tagx">Blender add-on</span></div></div>
+<header class="nav"><div class="wrap nav-in"><a class="logo" href="index.html"><img src="img/logo.svg" alt="NFX Timeline"></a><nav><a href="index.html">Home</a><a href="account/">My License</a><a class="btn btn-sm" href="index.html#buy">Buy now</a></nav></div></header>
+<main class="wrap legal">
+  <a class="btn btn-ghost btn-sm back-home" href="index.html">← Back to home</a>
+  <p class="muted">DRAFT — to be reviewed before launch. Not legal advice.</p>
+
+  <h2 id="terms">Terms of sale</h2>
+  <p>NFX Timeline is sold by <b id="seller">NFX Motion</b> as a one-time digital purchase through Gumroad. Gumroad is the merchant of record: it processes the payment, charges any sales tax or VAT, and emails you the download and a personal license key.</p>
+  <ul>
+    <li>The license is personal and works on up to 2 of your own computers at the same time.</li>
+    <li>Your package includes all future updates for free, including builds for new Blender versions.</li>
+    <li>The add-on's source code is licensed under the GNU GPL v3, as required for Blender add-ons. The names "NFX Timeline" and "NFX Motion", the license service, downloads, updates and support are not covered by the GPL and are only for paying customers.</li>
+    <li>Sharing your license key or download link is not allowed and leads to the key being disabled.</li>
+  </ul>
+
+  <h2 id="privacy">Privacy</h2>
+  <p>We store your email, the package you bought, your order code and your license activations (a random id per computer, never your files or personal data). Payments are handled by Gumroad; we never see your card or PayPal details. We only email you about your purchase and updates. Ask us any time to delete your data.</p>
+
+  <h2 id="refunds">Refunds</h2>
+  <p>Every package has a 7-day money-back guarantee: write to us within 7 days of purchase and you get a full refund, no questions asked. The refund goes back to the payment method you used. A refunded license is turned off; scenes already made with it keep opening and rendering. There is no free trial; every feature has a demo video on the site.</p>
+
+  <h2>Contact</h2>
+  <p>Support: <a id="mail" href="#">email</a></p>
+  <a class="btn btn-ghost btn-sm back-home" href="index.html">← Back to home</a>
+</main>
+<script src="js/data.js"></script>
+<script>document.getElementById("mail").href="mailto:"+NFX.supportEmail;document.getElementById("mail").textContent=NFX.supportEmail;
+{const s=NFX.seller||{},n=s.business||s.name;if(n)document.getElementById("seller").textContent=n+" ("+s.country+")";}</script>
+</body>
+</html>
