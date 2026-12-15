@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NFX Motion Portfolio</title>
+<script>try{if(sessionStorage.getItem("nfxWipe"))document.documentElement.classList.add("wipe-in")}catch(e){}</script>
 <meta name="claude:search" content="Preview of a motion designer's video portfolio, restyled in dark grey with orange accents, with a large playing video of a Blender add-on in the middle of the selected works. Visitors browse reels by category and click into the NFX Timeline add-on store, which has a strip linking back.">
 
 <meta name="description" content="Motion graphics, video editing, 3D animation and AI films by Yaman (NFX Motion).">
@@ -279,7 +280,17 @@
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
             mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
   .track{display:flex;width:max-content;animation:marq var(--marq,32s) linear infinite}
-  .marquee:hover .track{animation-play-state:paused}
+  .marquee{touch-action:pan-y;cursor:grab}
+  .marquee.js-marq .track{animation:none;will-change:transform}
+  /* page wipe to/from the NFX Timeline store (same as nfxtimeline/css/style.css) */
+  html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;visibility:hidden;
+    background:linear-gradient(90deg,#141518 0%,#1b1d21 78%,#ff7a3d 93%,#ffb347 100%);transform:translateX(-101%)}
+  html.wipe-go::after{visibility:visible;pointer-events:auto;animation:nfxWipeIn .6s cubic-bezier(.77,0,.18,1) forwards}
+  html.wipe-in::after{visibility:visible;transform:none}
+  html.wipe-in.wipe-out::after{animation:nfxWipeOut .75s cubic-bezier(.77,0,.18,1) forwards}
+  @keyframes nfxWipeIn{from{transform:translateX(-101%)}to{transform:translateX(0)}}
+  @keyframes nfxWipeOut{from{transform:translateX(0)}to{transform:translateX(101%)}}
+  @media (prefers-reduced-motion:reduce){html::after{display:none}}
   .track > span{display:flex;align-items:center;flex-shrink:0;padding:0 clamp(22px,3.5vw,44px);height:44px}
   .track .logo-txt{font-weight:800;font-style:italic;font-size:clamp(1rem,2vw,1.35rem);color:rgba(255,255,255,.62);white-space:nowrap;transition:color .3s}
   .track .logo-txt:hover{color:var(--gold)}
@@ -1026,6 +1037,28 @@
     });
     track.style.setProperty('--marq', Math.max(20, CL.length * 4) + 's');
     wrapC.hidden = false;
+
+    /* the strip keeps gliding on its own, and also follows the mouse / finger:
+       move right and the logos slide right, move left and they slide left, then it eases back */
+    if (!reduce && window.requestAnimationFrame){
+      var mq = track.parentNode, half = 0, spd = 0, pos = 0, push = 0, lastX = null, lastT = performance.now();
+      var measure = function(){ half = track.scrollWidth / 2; spd = half / Math.max(20, CL.length * 4); };
+      mq.classList.add('js-marq'); measure();
+      window.addEventListener('resize', measure); window.addEventListener('load', measure);
+      track.querySelectorAll('img').forEach(function(im){ im.addEventListener('load', measure); });
+      mq.addEventListener('pointermove', function(e){ if (lastX !== null) push += (e.clientX - lastX) * 0.11; lastX = e.clientX; });
+      mq.addEventListener('pointerleave', function(){ lastX = null; });
+      mq.addEventListener('pointercancel', function(){ lastX = null; });
+      (function glide(t){
+        var dt = Math.min(0.05, (t - lastT) / 1000); lastT = t;
+        if (half > 0){
+          pos += -spd * dt + push; push *= 0.9;
+          pos = ((pos % half) - half) % half;
+          track.style.transform = 'translate3d(' + pos.toFixed(2) + 'px,0,0)';
+        }
+        requestAnimationFrame(glide);
+      })(lastT);
+    }
   }
 
   /* about: paragraphs with stat rows between them; numbers count up */
@@ -1084,7 +1117,7 @@
     document.body.classList.remove('loading');
     root.classList.add('ready');
   }
-  if (reduce || !loader){ if (loader) loader.remove(); start(); }
+  if (reduce || !loader || root.classList.contains('wipe-in')){ if (loader) loader.remove(); start(); }
   else {
     var bar = document.getElementById('ldBar'), cnt = document.getElementById('ldCount'), t0 = performance.now(), dur = 650;
     (function tick(now){
@@ -1101,5 +1134,6 @@
   }
 })();
 </script>
+<script src="nfxtimeline/js/fx.js"></script>
 </body>
 </html>
