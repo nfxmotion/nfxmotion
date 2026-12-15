@@ -10,9 +10,9 @@ if (/\/nfxtimeline$/i.test(location.pathname)) location.replace(location.pathnam
 
 <meta name="description" content="NFX Timeline brings a layer-based motion design timeline into Blender: layers, keyframe tools, bounce, motion paths, shapes and more.">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css"><script>try{var w=sessionStorage.getItem("nfxWipe");if(w){document.documentElement.classList.add("wipe-in");if(w=="r")document.documentElement.classList.add("wipe-rev")}}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css?v=5"><script>try{var w=sessionStorage.getItem("nfxWipe"),h=document.documentElement;if(w){if(w=="r")h.classList.add("wipe-rev");h.classList.add(window.CSSViewTransitionRule?"vt-run":"wipe-in")}addEventListener("pagereveal",function(e){var d=function(){h.classList.remove("vt-run","wipe-rev")};if(e.viewTransition){e.viewTransition.finished.finally(d);setTimeout(d,1500)}else h.classList.remove("vt-run")})}catch(e){}</script>
 </head>
-<body>
+<body><div class="nfx-stroke" aria-hidden="true"></div>
 
 <div class="strip"><div class="wrap strip-in"><a href="../">&larr; NFX Motion</a><span class="sep">/</span><span class="here">NFX Timeline</span><span class="tagx">Blender add-on</span></div></div>
 <header class="nav">
@@ -158,5 +158,5 @@ if (/\/nfxtimeline$/i.test(location.pathname)) location.replace(location.pathnam
 
 <script src="https://gumroad.com/js/gumroad.js"></script>
 <script src="js/data.js"></script>
-<script src="js/app.js"></script><script src="js/fx.js"></script></body>
+<script src="js/app.js"></script><script src="js/fx.js?v=5"></script></body>
 </html>

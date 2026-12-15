@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NFX Timeline — Terms, Privacy & Refunds</title>
-<link rel="icon" href="img/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="css/style.css"><script>try{var w=sessionStorage.getItem("nfxWipe");if(w){document.documentElement.classList.add("wipe-in");if(w=="r")document.documentElement.classList.add("wipe-rev")}}catch(e){}</script>
+<link rel="icon" href="img/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="css/style.css?v=5"><script>try{var w=sessionStorage.getItem("nfxWipe"),h=document.documentElement;if(w){if(w=="r")h.classList.add("wipe-rev");h.classList.add(window.CSSViewTransitionRule?"vt-run":"wipe-in")}addEventListener("pagereveal",function(e){var d=function(){h.classList.remove("vt-run","wipe-rev")};if(e.viewTransition){e.viewTransition.finished.finally(d);setTimeout(d,1500)}else h.classList.remove("vt-run")})}catch(e){}</script>
 </head>
-<body>
+<body><div class="nfx-stroke" aria-hidden="true"></div>
 <div class="strip"><div class="wrap strip-in"><a href="../">&larr; NFX Motion</a><span class="sep">/</span><span class="here">NFX Timeline</span><span class="tagx">Blender add-on</span></div></div>
 <header class="nav"><div class="wrap nav-in"><a class="logo" href="index.html"><img src="img/logo.svg" alt="NFX Timeline"></a><nav><a href="index.html">Home</a><a href="account/">My License</a><a class="btn btn-sm" href="index.html#buy">Buy now</a></nav></div></header>
 <main class="wrap legal">
@@ -35,5 +35,5 @@
 <script src="js/data.js"></script>
 <script>document.getElementById("mail").href="mailto:"+NFX.supportEmail;document.getElementById("mail").textContent=NFX.supportEmail;
 {const s=NFX.seller||{},n=s.business||s.name;if(n)document.getElementById("seller").textContent=n+" ("+s.country+")";}</script>
-<script src="js/fx.js"></script></body>
+<script src="js/fx.js?v=5"></script></body>
 </html>
