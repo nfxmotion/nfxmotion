@@ -1,0 +1,141 @@
+// NFX Timeline store data. Edit prices, packages, features and payment details here only.
+window.NFX = {
+  product: "NFX Timeline",
+  version: "0.65.0",
+  supportEmail: "nfxmotionplugins@gmail.com",
+  // License server (Cloudflare Worker). Used by account/ (My License page).
+  licenseApi: "https://license.nfxmotion.com",
+  // The official seller (owner of the PayPal Business account). Must match the PayPal account EXACTLY.
+  seller: { name: "", business: "", country: "United Arab Emirates" },   // TODO: friend's full name as on PayPal
+  credits: "Made by Yaman",                            // footer line; the seller's name is added after it automatically
+  links: { youtube: "", instagram: "" },              // TODO: fill when the launch video is posted
+  launchVideo: "media/launch.mp4",                    // 1:1, 55 s (web copy of Desktop\Final\Final V1 1_1.mp4)
+  launchPoster: "media/launch_poster.jpg",
+  guideVideo: "",                                     // TODO: quick-guide link (YouTube URL or media/guide.mp4); empty = "coming soon" slot
+
+  blenderVersions: ["5.3", "5.2", "5.1", "5.0"],
+
+  packages: [
+    { id: "basic", name: "Basic", price: 29,
+      tagline: "The timeline itself. Layers, keyframes, bounce.",
+      groups: ["core", "keys", "bounce"] },
+    { id: "pro", name: "Pro", price: 39,
+      tagline: "Animate anything: motion effects, paths, squash-and-stretch and rolling.",
+      groups: ["core", "keys", "bounce", "motion", "paths", "flex"] },
+    { id: "full", name: "Full", price: 49, best: true,
+      tagline: "Every feature, every tool, every future update.",
+      groups: ["core", "keys", "bounce", "motion", "paths", "flex", "rigs", "shapes", "look"] }
+  ],
+
+  // group -> name, shown on the price cards and in the summary
+  groups: {
+    core:   "Layer timeline, Anchor Point, Parent & Pre-compose",
+    keys:   "Keyframe tools, Flow, Velocity & Copy Ease",
+    bounce: "Bounce, Elastic & Overshoot",
+    motion: "Motion Effects on any property",
+    paths:  "Motion Paths, NFX Paths & Path Deform",
+    flex:   "Flex Rig & Roll on Surface",
+    rigs:   "Proximity & Repeater",
+    shapes: "NFX Shapes, Morph, Stroke, Reveal, Deform & Bend",
+    look:   "Glow, Materials, Grime, Studio, Ripple & Path Particles"
+  },
+
+  // One card per feature, in package order: Basic, then Pro, then Full.
+  // video: path to a screen recording in media/features/ (empty = placeholder shown)
+  features: [
+    // ---------- Basic
+    { group: "core", title: "A real layer timeline inside Blender",
+      text: "Every object is a layer and every property has its own row and keys. Trim, split, rename and reorder layers, with label colours. Click a property to see only its curve; Shift+F3 jumps to the Graph Editor and back.",
+      video: "media/features/01.mp4" },
+    { group: "core", title: "Anchor Point",
+      text: "Move the pivot to any of 27 box points (front, top or side, near, middle or far) without the object moving on screen. Rotate and scale from exactly where you want.",
+      video: "media/features/02.mp4" },
+    { group: "core", title: "Parent & Null Objects",
+      text: "Parent layers straight from the timeline and add a null in one shortcut, so a whole group moves, turns and scales together while each layer keeps its own animation.",
+      video: "media/features/parent.mp4" },
+    { group: "core", title: "Pre-compose",
+      text: "Group the selected layers into one pre-comp, then animate the whole group as a single layer.",
+      video: "media/features/precomp.mp4" },
+    { group: "keys", title: "Keyframes you can actually read",
+      text: "Keyframe types, Edit Value, Copy and Paste keyframes, Time-Reverse, and auto-key that only keys what you really changed.",
+      video: "media/features/03.mp4" },
+    { group: "keys", title: "Flow",
+      text: "Shape an ease as one curve with two handles, pick a preset like Snappy or Out Back, and apply it to every selected move at once.",
+      video: "media/features/04.mp4" },
+    { group: "keys", title: "Keyframe Velocity",
+      text: "Type the incoming and outgoing speed and influence of a key as numbers, for exact, repeatable eases.",
+      video: "media/features/velocity.mp4" },
+    { group: "keys", title: "Copy & Paste Ease",
+      text: "Copy the ease of one move and paste it on any other keys, so every move in the scene shares the same feel.",
+      video: "media/features/copyease.mp4" },
+    { group: "bounce", title: "Bounce, Elastic & Overshoot",
+      text: "Elastic and Bounce controllers on Position, Scale and Rotation, with Amplitude, Frequency, Decay and Gravity sliders. Your own keyframes are never touched, and no Python drivers are needed.",
+      video: "media/features/05.mp4" },
+    // ---------- Pro
+    { group: "motion", title: "Motion Effects on any property",
+      text: "Elastic, Bounce, Back & Over and Wiggle on anything that has keys: bones, modifier values, materials. Your keys stay editable.",
+      video: "media/features/06.mp4" },
+    { group: "paths", title: "Motion Paths you can edit",
+      text: "Turn any move into an editable path, rove it across time for constant speed, then bake it back to keyframes.",
+      video: "media/features/08.mp4" },
+    { group: "paths", title: "NFX Paths",
+      text: "Draw clean paths, then smooth, align and level their points, and make any object follow them.",
+      video: "media/features/nfxpaths.mp4" },
+    { group: "paths", title: "Path Deform",
+      text: "Bend a whole mesh along a curve and slide it along the path, like a snake or a ribbon.",
+      video: "media/features/09.mp4" },
+    { group: "flex", title: "Flex Rig",
+      text: "Turn any mesh into a soft, bendy rig with three controls: squash, stretch, bend and twist it while it keeps its volume, then key whole poses in one click.",
+      video: "media/features/flex.mp4" },
+    { group: "flex", title: "Roll on Surface",
+      text: "Objects that truly roll by themselves when you key their Position: cubes tumble over their corners, round shapes roll smoothly.",
+      video: "media/features/11.mp4" },
+    // ---------- Full
+    { group: "rigs", title: "Proximity Trigger",
+      text: "A leader object plays your keyframes by distance: far away = first key, right on top = last key. Works on any keyed property, live, with Radius, Falloff and Invert.",
+      video: "media/features/07.mp4" },
+    { group: "rigs", title: "NFX Repeater",
+      text: "Clone a layer into a pattern with count, spread and random seed, and animate all copies at once with offsets.",
+      video: "media/features/10.mp4" },
+    { group: "shapes", title: "NFX Shapes",
+      text: "Twenty ready parametric shapes for motion design, added in one click and editable at any time.",
+      video: "media/features/shapes.mp4" },
+    { group: "shapes", title: "NFX Morph",
+      text: "Smooth morphs between any two shapes, with a quality check before you animate.",
+      video: "media/features/12.mp4" },
+    { group: "shapes", title: "Stroke & Outline",
+      text: "Animated strokes and outlines on any mesh: draw them on and animate them from the timeline.",
+      video: "media/features/stroke.mp4" },
+    { group: "shapes", title: "Reveal",
+      text: "Reveal wipes led by an Empty, for build-up animations where an object appears piece by piece.",
+      video: "media/features/reveal.mp4" },
+    { group: "shapes", title: "Twist, Wave & Taper",
+      text: "Deformers led by an Empty: twist, wave and taper any mesh and animate it from the timeline.",
+      video: "media/features/deform.mp4" },
+    { group: "shapes", title: "NFX Bend",
+      text: "A bend deformer fitted to the object: bend, curl and roll up any mesh with one modifier, and animate it from the timeline.",
+      video: "media/features/16.mp4" },
+    { group: "look", title: "NFX Glow",
+      text: "One-click bloom on any object, with colour and strength you can animate.",
+      video: "media/features/glow.mp4" },
+    { group: "look", title: "NFX Materials",
+      text: "Ready-made looks for motion design: grid, holographic, stripes, glass, neon and more, applied in one click.",
+      video: "media/features/materials.mp4" },
+    { group: "look", title: "NFX Grime",
+      text: "Scratches, dust, smudges and fingerprints that stick to the surface, with one slider for each.",
+      video: "media/features/grime.mp4" },
+    { group: "look", title: "NFX Studio",
+      text: "A soft studio light rig and backdrop, fitted to your scene and your view in one click.",
+      video: "media/features/studio.mp4" },
+    { group: "look", title: "NFX Ripple",
+      text: "Surface ripples that start where and when you want, for drops, impacts and water.",
+      video: "media/features/ripple.mp4" },
+    { group: "look", title: "Path Particles",
+      text: "Light copies of any object flowing along a path, with density, scale, scatter, wiggle and speed controls. Edit or animate the path and the flow follows it live.",
+      video: "media/features/particles.mp4" }
+  ],
+  // Checkout = Gumroad (merchant of record). Version names on Gumroad must match package names exactly: Basic / Pro / Full.
+  payments: {
+    gumroad: { productUrl: "https://omarcode4.gumroad.com/l/lnguqg" }
+  }
+};
