@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NFX Motion Portfolio</title>
-<script>try{var w=sessionStorage.getItem("nfxWipe");if(w){document.documentElement.classList.add("wipe-in");if(w=="r")document.documentElement.classList.add("wipe-rev")}}catch(e){}</script>
+<script>try{var w=sessionStorage.getItem("nfxWipe"),h=document.documentElement;if(w){if(w=="r")h.classList.add("wipe-rev");h.classList.add(window.CSSViewTransitionRule?"vt-run":"wipe-in")}addEventListener("pagereveal",function(e){var d=function(){h.classList.remove("vt-run","wipe-rev")};if(e.viewTransition){e.viewTransition.finished.finally(d);setTimeout(d,1500)}else h.classList.remove("vt-run")})}catch(e){}</script>
 <meta name="claude:search" content="Preview of a motion designer's video portfolio, restyled in dark grey with orange accents, with a large playing video of a Blender add-on in the middle of the selected works. Visitors browse reels by category and click into the NFX Timeline add-on store, which has a strip linking back.">
 
 <meta name="description" content="Motion graphics, video editing, 3D animation and AI films by Yaman (NFX Motion).">
@@ -306,6 +306,24 @@ html.wipe-in.wipe-out.wipe-rev::after{animation-name:nfxWipeOutR}
 @keyframes nfxWipeInR{from{transform:translateX(103%)}to{transform:translateX(0)}}
 @keyframes nfxWipeOut{from{transform:translateX(0)}to{transform:translateX(103%)}}
 @keyframes nfxWipeOutR{from{transform:translateX(0)}to{transform:translateX(-103%)}}
+/* one clean wipe: a single glowing stroke crosses the screen and the new page appears behind it
+   (cross-document View Transitions: Chrome/Edge 126+, Safari 18.2+; other browsers use the cover wipe above) */
+@view-transition{navigation:auto}
+.nfx-stroke{display:none}
+html.vt-run .nfx-stroke{display:block;position:fixed;top:0;left:0;width:2px;height:100vh;z-index:2147483001;pointer-events:none;
+  background:linear-gradient(180deg,#ffb347,#ff7a3d 50%,#ffb347);
+  box-shadow:0 0 12px 2px rgba(255,122,61,.55),0 0 38px 6px rgba(255,122,61,.18);view-transition-name:nfx-stroke}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:nfxReveal .9s cubic-bezier(.7,0,.25,1) both}
+html.wipe-rev::view-transition-new(root){animation-name:nfxRevealR}
+::view-transition-group(nfx-stroke){animation:nfxStroke .9s cubic-bezier(.7,0,.25,1) both}
+html.wipe-rev::view-transition-group(nfx-stroke){animation-name:nfxStrokeR}
+::view-transition-new(nfx-stroke){animation:none}
+@keyframes nfxReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes nfxRevealR{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes nfxStroke{from{transform:translateX(-6px)}to{transform:translateX(calc(100vw + 6px))}}
+@keyframes nfxStrokeR{from{transform:translateX(calc(100vw + 6px))}to{transform:translateX(-6px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
   @media (prefers-reduced-motion:reduce){html::after{display:none}}
   .track > span{display:flex;align-items:center;flex-shrink:0;padding:0 clamp(22px,3.5vw,44px);height:44px}
   .track .logo-txt{font-weight:800;font-style:italic;font-size:clamp(1rem,2vw,1.35rem);color:rgba(255,255,255,.62);white-space:nowrap;transition:color .3s}
@@ -442,7 +460,7 @@ html.wipe-in.wipe-out.wipe-rev::after{animation-name:nfxWipeOutR}
   html[lang="ar"] .tl-text,html[lang="ar"] .tl-btn{font-style:normal}
 </style>
 </head>
-<body class="loading">
+<body class="loading"><div class="nfx-stroke" aria-hidden="true"></div>
 <script>document.documentElement.classList.add('js')</script>
 
 <div id="loader" aria-hidden="true">
@@ -1134,7 +1152,7 @@ html.wipe-in.wipe-out.wipe-rev::after{animation-name:nfxWipeOutR}
     document.body.classList.remove('loading');
     root.classList.add('ready');
   }
-  if (reduce || !loader || root.classList.contains('wipe-in')){ if (loader) loader.remove(); start(); }
+  if (reduce || !loader || /\b(wipe-in|vt-run)\b/.test(root.className)){ if (loader) loader.remove(); start(); }
   else {
     var bar = document.getElementById('ldBar'), cnt = document.getElementById('ldCount'), t0 = performance.now(), dur = 650;
     (function tick(now){
@@ -1151,6 +1169,6 @@ html.wipe-in.wipe-out.wipe-rev::after{animation-name:nfxWipeOutR}
   }
 })();
 </script>
-<script src="nfxtimeline/js/fx.js?v=4"></script>
+<script src="nfxtimeline/js/fx.js?v=5"></script>
 </body>
 </html>
