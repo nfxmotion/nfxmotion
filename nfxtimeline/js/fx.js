@@ -30,10 +30,12 @@
     if (u.origin !== location.origin) return;
     var toStore = /\/nfxtimeline(\/|$)/i.test(u.pathname);
     if (toStore === isStore) return;           /* only between the two sites */
-    e.preventDefault();
     /* to the store: left -> right ("f"); back to the portfolio: right -> left ("r") */
     var dir = toStore ? 'f' : 'r';
     try { sessionStorage.setItem('nfxWipe', dir); } catch (x) {}
+    /* browsers with cross-document View Transitions do the single stroke wipe themselves (CSS) */
+    if (window.CSSViewTransitionRule) return;
+    e.preventDefault();
     root.classList.toggle('wipe-rev', dir === 'r');
     root.classList.add('wipe-go');
     setTimeout(function () { location.href = u.href; }, 400);
@@ -50,7 +52,7 @@
     });
   }
   var q = function (s) { return Array.prototype.slice.call(d.querySelectorAll(s)); };
-  var wait = root.classList.contains('wipe-in') ? 0.2 : 0;
+  var wait = root.classList.contains('wipe-in') ? 0.2 : root.classList.contains('vt-run') ? 0.3 : 0;
 
   /* above the fold: plays right away, one after another */
   var intro = q('.strip, .nav, .hero-logo, .hero .eyebrow, .hero h1, .hero .lead, .hero-cta, .hero .social, .hero-video');
