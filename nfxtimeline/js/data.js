@@ -15,6 +15,9 @@ window.NFX = {
 
   blenderVersions: ["5.3", "5.2", "5.1", "5.0"],
 
+  // Launch offer: shows the regular price (price + off) crossed out. Set launch to null to end the offer.
+  launch: { off: 20, label: "Launch discount" },
+
   packages: [
     { id: "basic", name: "Basic", price: 29,
       tagline: "The timeline itself. Layers, keyframes, bounce.",

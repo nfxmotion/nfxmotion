@@ -6,6 +6,8 @@
   const pkgsWith = (g) => D.packages.filter((p) => p.groups.includes(g));
 
   const state = { pkg: "full" };
+  const L = D.launch && D.launch.off ? D.launch : null;
+  const was = (p) => (L ? `<s class="was">$${p.price + L.off}</s> ` : "");
 
   // ---- social links (shown only when filled in data.js)
   const soc = $("#social");
@@ -44,10 +46,13 @@
   // ---- price cards + comparison
   const groupIds = Object.keys(D.groups);
   const cards = $("#price-cards");
+  if (L) cards.before(el("div", "launch-banner", `🎉 <b>${esc(L.label)}</b>: $${L.off} off every package, for the launch only.`));
   D.packages.forEach((p) => {
     const c = el("div", "card" + (p.best ? " best" : ""));
     if (p.best) c.append(el("span", "tag", "Best value"));
-    c.append(el("h3", "", p.name), el("div", "price", `$${p.price} <small>one-time</small>`), el("p", "muted", esc(p.tagline)));
+    c.append(el("h3", "", p.name), el("div", "price", `${was(p)}$${p.price} <small>one-time</small>`));
+    if (L) c.append(el("p", "save", `${esc(L.label)}: save $${L.off}`));
+    c.append(el("p", "muted", esc(p.tagline)));
     const ul = el("ul");
     groupIds.forEach((g) => ul.append(el("li", p.groups.includes(g) ? "" : "off", esc(D.groups[g]))));
     c.append(ul);
@@ -58,7 +63,7 @@
   });
 
   const cmp = $("#compare");
-  let head = "<tr><th>Feature</th>" + D.packages.map((p) => `<th>${p.name}<br><span class="muted">$${p.price}</span></th>`).join("") + "</tr>";
+  let head = "<tr><th>Feature</th>" + D.packages.map((p) => `<th>${p.name}<br><span class="muted">${was(p)}$${p.price}</span></th>`).join("") + "</tr>";
   let rows = D.features.map((f) => "<tr><td>" + esc(f.title) + "</td>" +
     D.packages.map((p) => p.groups.includes(f.group) ? '<td class="y">✓</td>' : '<td class="n">–</td>').join("") + "</tr>").join("");
   cmp.innerHTML = "<thead>" + head + "</thead><tbody>" + rows + "</tbody>";
@@ -66,7 +71,7 @@
   // ---- configurator
   const pkgPick = $("#pkg-pick");
   D.packages.forEach((p) => {
-    const b = el("button", "pkg", `<div><b>${p.name}</b><span>${esc(p.tagline)}</span></div><div class="p">$${p.price}</div>`);
+    const b = el("button", "pkg", `<div><b>${p.name}</b><span>${esc(p.tagline)}</span></div><div class="p">${was(p)}$${p.price}</div>`);
     b.dataset.p = p.id;
     b.onclick = () => setPkg(p.id);
     pkgPick.append(b);
@@ -103,7 +108,8 @@
     $("#buy-btn").textContent = `${p.name} — $${p.price} · Coming soon`;
     $("#summary").innerHTML =
       `<h3>Your order</h3>
-       <div class="row"><span>${D.product} ${p.name}</span><span>$${p.price}</span></div>
+       <div class="row"><span>${D.product} ${p.name}</span><span>$${L ? p.price + L.off : p.price}</span></div>
+       ${L ? `<div class="row save-row"><span>${esc(L.label)}</span><span>−$${L.off}</span></div>` : ""}
        <div class="row"><span>Blender</span><span>5.0 – 5.3</span></div>
        <div class="row"><span>Checkout</span><span>Opens soon</span></div>
        <div class="row total"><span>Total</span><span>$${p.price}</span></div>
