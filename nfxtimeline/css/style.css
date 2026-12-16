@@ -205,3 +205,10 @@ html.wipe-rev::view-transition-group(nfx-stroke){animation-name:nfxStrokeR}
   transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--fxd,0s)}
 .fx.fx-on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html::after{display:none}.fx{opacity:1;transform:none;transition:none}}
+
+/* launch offer (data.js -> launch) */
+.was{color:#7d828c;text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:2px;font-weight:600;font-size:.6em;margin-right:4px}
+.launch-banner{display:inline-block;margin:0 0 22px;padding:8px 16px;border-radius:99px;background:rgba(255,122,61,.12);border:1px solid rgba(255,122,61,.45);color:var(--text);font-size:15px}
+.launch-banner b{color:var(--acc)}
+.card .save{margin:-4px 0 8px;color:var(--acc);font-weight:700;font-size:14px}
+.summary .save-row span:last-child{color:var(--acc);font-weight:700}
