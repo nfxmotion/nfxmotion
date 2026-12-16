@@ -212,3 +212,5 @@ html.wipe-rev::view-transition-group(nfx-stroke){animation-name:nfxStrokeR}
 .launch-banner b{color:var(--acc)}
 .card .save{margin:-4px 0 8px;color:var(--acc);font-weight:700;font-size:14px}
 .summary .save-row span:last-child{color:var(--acc);font-weight:700}
+.pkg .p{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;white-space:nowrap;flex-shrink:0;min-width:118px}
+.pkg .p .was{margin:0;font-size:.62em}
