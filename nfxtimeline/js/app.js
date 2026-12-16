@@ -6,7 +6,6 @@
   const pkgsWith = (g) => D.packages.filter((p) => p.groups.includes(g));
 
   const state = { pkg: "full" };
-  const buyUrl = (p) => `${D.payments.gumroad.productUrl}?variant=${encodeURIComponent(p.name)}&wanted=true`;
 
   // ---- social links (shown only when filled in data.js)
   const soc = $("#social");
@@ -16,7 +15,7 @@
   const S = D.seller || {};
   const sellerName = S.business || S.name;
   $("#credits").textContent = D.credits + (S.name ? " & " + S.name : "") + " · NFX Motion";
-  $("#seller-line").textContent = sellerName ? `Made by ${sellerName}, ${S.country}. Sold through Gumroad, which handles payments and taxes.` : "";
+  $("#seller-line").textContent = sellerName ? `Made by ${sellerName}, ${S.country}.` : "";
   document.querySelectorAll(".mail").forEach((a) => { a.href = "mailto:" + D.supportEmail; a.textContent = D.supportEmail; });
 
   // ---- features
@@ -101,14 +100,12 @@
   function render() {
     pkgPick.querySelectorAll(".pkg").forEach((b) => b.classList.toggle("active", b.dataset.p === state.pkg));
     const p = D.packages.find((x) => x.id === state.pkg);
-    const buy = $("#buy-btn");
-    buy.href = buyUrl(p);
-    buy.textContent = `Buy ${p.name} — $${p.price}`;
+    $("#buy-btn").textContent = `${p.name} — $${p.price} · Coming soon`;
     $("#summary").innerHTML =
       `<h3>Your order</h3>
        <div class="row"><span>${D.product} ${p.name}</span><span>$${p.price}</span></div>
        <div class="row"><span>Blender</span><span>5.0 – 5.3</span></div>
-       <div class="row"><span>Checkout</span><span>Gumroad</span></div>
+       <div class="row"><span>Checkout</span><span>Opens soon</span></div>
        <div class="row total"><span>Total</span><span>$${p.price}</span></div>
        <p class="muted small">One-time. Includes all future updates for this package and 2 computers.</p>
        <ul>${groupIds.map((g) => `<li class="${p.groups.includes(g) ? "" : "off"}">${esc(D.groups[g])}</li>`).join("")}</ul>`;
