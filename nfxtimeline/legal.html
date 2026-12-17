@@ -14,7 +14,7 @@
   <p class="muted">DRAFT — to be reviewed before launch. Not legal advice.</p>
 
   <h2 id="terms">Terms of sale</h2>
-  <p>NFX Timeline is sold by <b id="seller">NFX Motion</b> as a one-time digital purchase through Gumroad. Gumroad is the merchant of record: it processes the payment, charges any sales tax or VAT, and emails you the download and a personal license key.</p>
+  <p>NFX Timeline is sold by <b id="seller">NFX Motion</b> as a one-time digital purchase. Payments are processed securely by Stripe. Right after payment you get an e-mail with your personal license key; with it you download the add-on from the My License page.</p>
   <ul>
     <li>The license is personal and works on up to 2 of your own computers at the same time.</li>
     <li>Your package includes all future updates for free, including builds for new Blender versions.</li>
@@ -23,7 +23,7 @@
   </ul>
 
   <h2 id="privacy">Privacy</h2>
-  <p>We store your email, the package you bought, your order code and your license activations (a random id per computer, never your files or personal data). Payments are handled by Gumroad; we never see your card or PayPal details. We only email you about your purchase and updates. Ask us any time to delete your data.</p>
+  <p>We store your email, the package you bought, your order code and your license activations (a random id per computer, never your files or personal data). Payments are handled by Stripe; we never see your card details. We only email you about your purchase and updates. Ask us any time to delete your data.</p>
 
   <h2 id="refunds">Refunds</h2>
   <p>Every package has a 7-day money-back guarantee: write to us within 7 days of purchase and you get a full refund, no questions asked. The refund goes back to the payment method you used. A refunded license is turned off; scenes already made with it keep opening and rendering. There is no free trial; every feature has a demo video on the site.</p>
@@ -32,8 +32,8 @@
   <p>Support: <a id="mail" href="#">email</a></p>
   <a class="btn btn-ghost btn-sm back-home" href="index.html">← Back to home</a>
 </main>
-<script src="js/data.js"></script>
+<script src="js/data.js?v=7"></script>
 <script>document.getElementById("mail").href="mailto:"+NFX.supportEmail;document.getElementById("mail").textContent=NFX.supportEmail;
-{const s=NFX.seller||{},n=s.business||s.name;if(n)document.getElementById("seller").textContent=n+" ("+s.country+")";}</script>
+{const s=NFX.seller||{},n=s.business||s.name;if(n)document.getElementById("seller").textContent=n+(s.country?" ("+s.country+")":"");}</script>
 <script src="js/fx.js?v=5"></script></body>
 </html>
