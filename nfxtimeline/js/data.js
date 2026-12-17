@@ -141,7 +141,11 @@ window.NFX = {
   // While basic/pro/full are empty the store shows "Coming soon". Fill all 3 to open the store.
   // Upgrade links are used on My License (the key and e-mail are added to the link automatically).
   stripe: {
-    basic: "", pro: "", full: "",
-    upgrade: { "basic-pro": "", "basic-full": "", "pro-full": "" }
+    basic: "https://buy.stripe.com/aFa6oG0UT5RD3ec8X4f3a00",
+    pro: "https://buy.stripe.com/aFafZgavt5RDeWU0qyf3a01",
+    full: "https://buy.stripe.com/4gMaEWgTRfsdg0Y8X4f3a02",
+    upgrade: { "basic-pro": "https://buy.stripe.com/9B6aEWeLJ93P3ecehof3a03",
+               "basic-full": "https://buy.stripe.com/14AcN4eLJ5RD7us0qyf3a04",
+               "pro-full": "https://buy.stripe.com/5kQdR8fPN2Fr020a18f3a05" }
   }
 };
