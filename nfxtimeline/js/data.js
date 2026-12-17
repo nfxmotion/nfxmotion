@@ -5,8 +5,8 @@ window.NFX = {
   supportEmail: "nfxmotionplugins@gmail.com",
   // License server (Cloudflare Worker). Used by account/ (My License page).
   licenseApi: "https://license.nfxmotion.com",
-  // The official seller (owner of the PayPal Business account). Must match the PayPal account EXACTLY.
-  seller: { name: "", business: "", country: "United Arab Emirates" },   // TODO: friend's full name as on PayPal
+  // The official seller (the Stripe account owner). Shown on the store and the legal page when filled.
+  seller: { name: "", business: "", country: "" },   // TODO: partner's name + country as on Stripe
   credits: "Made by Yaman",                            // footer line; the seller's name is added after it automatically
   links: { youtube: "", instagram: "" },              // TODO: fill when the launch video is posted
   launchVideo: "media/launch.mp4",                    // 1:1, 55 s (web copy of Desktop\Final\Final V1 1_1.mp4)
@@ -137,8 +137,11 @@ window.NFX = {
       text: "Light copies of any object flowing along a path, with density, scale, scatter, wiggle and speed controls. Edit or animate the path and the flow follows it live.",
       video: "media/features/particles.mp4" }
   ],
-  // Checkout = Gumroad (merchant of record). Version names on Gumroad must match package names exactly: Basic / Pro / Full.
-  payments: {
-    gumroad: { productUrl: "https://omarcode4.gumroad.com/l/lnguqg" }
+  // Checkout = Stripe Payment Links made by the partner (https://buy.stripe.com/...).
+  // While basic/pro/full are empty the store shows "Coming soon". Fill all 3 to open the store.
+  // Upgrade links are used on My License (the key and e-mail are added to the link automatically).
+  stripe: {
+    basic: "", pro: "", full: "",
+    upgrade: { "basic-pro": "", "basic-full": "", "pro-full": "" }
   }
 };

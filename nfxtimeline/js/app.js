@@ -17,7 +17,7 @@
   const S = D.seller || {};
   const sellerName = S.business || S.name;
   $("#credits").textContent = D.credits + (S.name ? " & " + S.name : "") + " · NFX Motion";
-  $("#seller-line").textContent = sellerName ? `Made by ${sellerName}, ${S.country}.` : "";
+  $("#seller-line").textContent = sellerName ? `Sold by ${sellerName}${S.country ? ", " + S.country : ""}.` : "";
   document.querySelectorAll(".mail").forEach((a) => { a.href = "mailto:" + D.supportEmail; a.textContent = D.supportEmail; });
 
   // ---- features
@@ -102,16 +102,30 @@
     $("#guide-slot").replaceWith(m);
   }
 
+  // ---- checkout: Stripe Payment Links from data.js; until all 3 are filled the store says "Coming soon"
+  const ST = D.stripe || {};
+  const okLink = (u) => /^https:\/\/(buy|checkout)\.stripe\.com\//.test(u || "");
+  const OPEN = D.packages.every((p) => okLink(ST[p.id]));
+  if (OPEN) {
+    const from = Math.min(...D.packages.map((p) => p.price));
+    $("#nav-buy").textContent = "Buy now";
+    $("#hero-buy").textContent = `Buy now — launch price from $${from}`;
+    $("#pay-note").innerHTML = "<b>Secure checkout by Stripe.</b> Pay by card (and Apple Pay / Google Pay where available). Your license key arrives by e-mail a minute after payment.";
+    const a = el("a", "btn btn-buy"); a.id = "buy-btn"; a.rel = "noopener";
+    $("#buy-btn").replaceWith(a);
+  }
+
   function render() {
     pkgPick.querySelectorAll(".pkg").forEach((b) => b.classList.toggle("active", b.dataset.p === state.pkg));
     const p = D.packages.find((x) => x.id === state.pkg);
-    $("#buy-btn").textContent = `${p.name} — $${p.price} · Coming soon`;
+    if (OPEN) { $("#buy-btn").href = ST[p.id]; $("#buy-btn").textContent = `Buy ${p.name} — $${p.price}`; }
+    else $("#buy-btn").textContent = `${p.name} — $${p.price} · Coming soon`;
     $("#summary").innerHTML =
       `<h3>Your order</h3>
        <div class="row"><span>${D.product} ${p.name}</span><span>$${L ? p.price + L.off : p.price}</span></div>
        ${L ? `<div class="row save-row"><span>${esc(L.label)}</span><span>−$${L.off}</span></div>` : ""}
        <div class="row"><span>Blender</span><span>5.0 – 5.3</span></div>
-       <div class="row"><span>Checkout</span><span>Opens soon</span></div>
+       <div class="row"><span>Checkout</span><span>${OPEN ? "Stripe" : "Opens soon"}</span></div>
        <div class="row total"><span>Total</span><span>$${p.price}</span></div>
        <p class="muted small">One-time. Includes all future updates for this package and 2 computers.</p>
        <ul>${groupIds.map((g) => `<li class="${p.groups.includes(g) ? "" : "off"}">${esc(D.groups[g])}</li>`).join("")}</ul>`;
