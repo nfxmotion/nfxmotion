@@ -36,6 +36,8 @@ if (/\/account$/i.test(location.pathname)) location.replace(location.pathname + 
   <h2>My License</h2>
   <p class="sub">Enter your license key and the e-mail you bought with. Here you can download the add-on for your Blender version, see your computers and free a seat.</p>
 
+  <div class="box hidden" id="paidBox"><h3>Thank you for your purchase!</h3><p class="muted">Your license key is on its way by e-mail. It usually arrives within a minute (check spam too). Then enter it below with your e-mail to download the add-on. Upgraded? Your key stays the same: press <b>Check Now</b> in Blender.</p></div>
+
   <form id="login" class="box" autocomplete="on">
     <label for="key">License key</label>
     <input type="text" id="key" name="key" placeholder="NFX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required>
@@ -85,8 +87,9 @@ if (/\/account$/i.test(location.pathname)) location.replace(location.pathname + 
     <div class="box hidden" id="upBox">
       <h3>Upgrade</h3>
       <p class="muted small">You only pay the difference, and your key stays the same.</p>
-      <ul id="ups"></ul>
-      <p class="muted small">To upgrade, write to <a class="mailto" href="#"></a> with your key.</p>
+      <div class="dl-btns" id="ups"></div>
+      <p class="muted small" id="upMail">To upgrade, write to <a class="mailto" href="#"></a> with your key.</p>
+      <p class="muted small hidden" id="upNote">Secure checkout by Stripe. After paying, press Check Now in Blender (N panel &gt; NFX &gt; License).</p>
     </div>
 
     <div class="box">
@@ -109,7 +112,7 @@ if (/\/account$/i.test(location.pathname)) location.replace(location.pathname + 
   <p class="muted small">Need help? <a class="mailto" href="#"></a></p>
 </main>
 
-<script src="../js/data.js"></script>
+<script src="../js/data.js?v=7"></script>
 <script>
 (function(){
   const API = NFX.licenseApi;
@@ -133,6 +136,7 @@ if (/\/account$/i.test(location.pathname)) location.replace(location.pathname + 
   const q = new URLSearchParams(location.search);
   if (q.get("key")) $("key").value = q.get("key");
   if (q.get("email")) $("email").value = q.get("email");
+  if (q.get("paid")) $("paidBox").classList.remove("hidden");
 
   async function load(){
     const d = await call("/v1/license/lookup", cred);
@@ -164,7 +168,15 @@ if (/\/account$/i.test(location.pathname)) location.replace(location.pathname + 
     $("noDev").classList.toggle("hidden", used > 0);
 
     const ups = d.upgrades || []; $("upBox").classList.toggle("hidden", !ups.length || !active);
-    $("ups").innerHTML = ""; ups.forEach(u => { const li = document.createElement("li"); li.textContent = (TIERS[u.tier]||u.tier) + " — $" + u.price; $("ups").append(li); });
+    const UP = (NFX.stripe && NFX.stripe.upgrade) || {}; let anyLink = false;
+    $("ups").innerHTML = ""; ups.forEach(u => {
+      const link = UP[d.tier + "-" + u.tier], ok = /^https:\/\/(buy|checkout)\.stripe\.com\//.test(link || "");
+      const b = document.createElement(ok ? "a" : "span"); b.className = "btn btn-sm" + (ok ? "" : " btn-ghost");
+      b.textContent = "Upgrade to " + (TIERS[u.tier]||u.tier) + " — $" + u.price;
+      if (ok){ anyLink = true; b.href = link + (link.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(cred.key.trim().toUpperCase()) + "&prefilled_email=" + encodeURIComponent(cred.email); b.rel = "noopener"; }
+      $("ups").append(b);
+    });
+    $("upMail").classList.toggle("hidden", anyLink); $("upNote").classList.toggle("hidden", !anyLink);
     return true;
   }
 
