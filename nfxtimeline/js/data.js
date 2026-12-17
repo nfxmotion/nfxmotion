@@ -8,7 +8,7 @@ window.NFX = {
   // The official seller (the Stripe account owner). Shown on the store and the legal page when filled.
   seller: { name: "", business: "", country: "" },   // TODO: partner's name + country as on Stripe
   credits: "Made by Yaman",                            // footer line; the seller's name is added after it automatically
-  links: { youtube: "", instagram: "" },              // TODO: fill when the launch video is posted
+  links: { youtube: "", instagram: "https://www.instagram.com/nfxtimeline/" },              // TODO: fill when the launch video is posted
   launchVideo: "media/launch.mp4",                    // 1:1, 55 s (web copy of Desktop\Final\Final V1 1_1.mp4)
   launchPoster: "media/launch_poster.jpg",
   guideVideo: "",                                     // TODO: quick-guide link (YouTube URL or media/guide.mp4); empty = "coming soon" slot
