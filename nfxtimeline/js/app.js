@@ -1,4 +1,7 @@
 (() => {
+  // visit counter: counts page opens and Buy clicks only, no visitor data; a failure never affects the page
+  const hit = (w) => { try { if (location.hostname === "nfxmotion.com") navigator.sendBeacon("https://count.nfxmotion.com/hit", w); } catch (e) {} };
+  hit("store");
   const D = window.NFX;
   const $ = (s) => document.querySelector(s);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -112,6 +115,7 @@
     $("#hero-buy").textContent = `Buy now — launch price from $${from}`;
     $("#pay-note").innerHTML = "<b>Secure checkout by Stripe.</b> Pay by card (and Apple Pay / Google Pay where available). Your license key arrives by e-mail a minute after payment.";
     const a = el("a", "btn btn-buy"); a.id = "buy-btn"; a.rel = "noopener";
+    a.addEventListener("click", () => hit("buy_" + state.pkg));
     $("#buy-btn").replaceWith(a);
   }
 
