@@ -203,6 +203,9 @@
   .wide.has-square .card{width:calc((100% - 2*var(--gap)) * .35);max-width:none}
   .wide.has-square .card.square{width:calc((100% - 2*var(--gap)) * .30);aspect-ratio:1/1}
 
+  /* a landscape work with the word "big" in works.js gets its own large row */
+  .group.hero-row .card{width:100%;max-width:860px;aspect-ratio:16/9}
+
   .tilt{position:absolute;inset:0;border-radius:8px;overflow:hidden;
     border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.05);
     box-shadow:0 0 6px rgba(255,255,255,.14);
@@ -686,10 +689,10 @@ html.wipe-rev::view-transition-group(nfx-stroke){animation-name:nfxStrokeR}
   function parse(line){
     var p = line.split('|').map(function(s){ return s.trim(); });
     var o = (p[3]||'').toLowerCase();
-    return { file:p[0]||'', title:p[1]||'', link:p[2]||'', force:(o==='wide'||o==='tall'||o==='square') ? o : '' };
+    return { file:p[0]||'', title:p[1]||'', link:p[2]||'', force:(o==='wide'||o==='tall'||o==='square'||o==='big') ? o : '' };
   }
   function refresh(block){
-    [block.tall, block.wide].forEach(function(g){
+    [block.hero, block.tall, block.wide].forEach(function(g){
       var visible = Array.prototype.some.call(g.children, function(c){ return !c.classList.contains('spare') && !c.classList.contains('gone'); });
       g.hidden = !visible;
       g.classList.toggle('has-square', !!g.querySelector('.card.square:not(.spare)'));
@@ -736,7 +739,7 @@ html.wipe-rev::view-transition-group(nfx-stroke){animation-name:nfxStrokeR}
       el.classList.remove('spare','soon','empty','missing');
       if (kind === 'soon'){ cap.removeAttribute('data-i18n'); if (d.title) cap.textContent = d.title; else cap.remove(); }
       var isWide = d.force ? d.force !== 'tall' : v.videoWidth > v.videoHeight * 1.05;
-      var target = isWide ? block.wide : block.tall;
+      var target = d.force === 'big' ? block.hero : isWide ? block.wide : block.tall;
       if (el.parentNode !== target) target.appendChild(el);
       refresh(block);
       if (playIO) playIO.observe(el); else if (!reduce){ var p = v.play(); if (p) p.catch(function(){}); }
@@ -747,7 +750,7 @@ html.wipe-rev::view-transition-group(nfx-stroke){animation-name:nfxStrokeR}
     });
     v.src = media(d.file);
     var startWide = d.force ? d.force !== 'tall' : block.layout === 'landscape';
-    (startWide ? block.wide : block.tall).appendChild(el);
+    (d.force === 'big' ? block.hero : startWide ? block.wide : block.tall).appendChild(el);
     if (block.reveal && revealIO) revealIO.observe(el); else el.classList.add('in','done');
     tiltable(el);
     if (block.cards) block.cards.push(el);
@@ -757,6 +760,7 @@ html.wipe-rev::view-transition-group(nfx-stroke){animation-name:nfxStrokeR}
     var block = { layout: s.layout || 'landscape', reveal: !!(opts && opts.reveal), cards: [], section: (opts && opts.section) || null };
     block.tall = document.createElement('div'); block.tall.className = 'group tall' + (s.big ? ' big' : '');
     block.wide = document.createElement('div'); block.wide.className = 'group wide';
+    block.hero = document.createElement('div'); block.hero.className = 'group hero-row'; parent.appendChild(block.hero);
     if (block.layout === 'landscape'){ parent.appendChild(block.wide); parent.appendChild(block.tall); }
     else { parent.appendChild(block.tall); parent.appendChild(block.wide); }
     (s.videos||[]).forEach(function(l){ makeCard(l,'main',block); });

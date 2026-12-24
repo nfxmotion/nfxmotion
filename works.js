@@ -68,6 +68,7 @@ var ABOUT = [
 
 // ---------- الأعمال المختارة (فوق، بلا عنوان) ----------
 var FEATURED = { layout: "portrait", big: true, videos: [
+  "featured-7.mp4 | Claude Concept Ad · not affiliated with Anthropic | https://nfxmotion.com/videos/featured-7.mp4 | big",   // إعلان كلود: big = صف كبير لحاله
   "featured-1.mp4 | 3D Motion Graphics | https://www.instagram.com/reel/DJKBheTNoUX/ | tall",
   "featured-2.mp4 | AI VFX | https://www.instagram.com/reel/DdesYqwIVEC/ | tall",
   "featured-3.mp4 | Typography | https://www.instagram.com/reel/DUwC0tSkvoR/ | tall",
