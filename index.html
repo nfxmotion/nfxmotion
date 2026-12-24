@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://nfxmotion.com/images/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700;1,800;1,900&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400..800&display=swap" rel="stylesheet">
 <style>
   :root{
     --black:#141518;
@@ -463,6 +463,7 @@ html.wipe-rev::view-transition-group(nfx-stroke){animation-name:nfxStrokeR}
   .tl-btn{font-weight:700;padding:.8em 1.4em;border-radius:999px;color:#141518;background:linear-gradient(135deg,#ff7a3d,#ffb347)}
   html[lang="ar"] .tl-text,html[lang="ar"] .tl-btn{font-style:normal}
 </style>
+<link rel="stylesheet" href="folio.css?v=1">
 </head>
 <body class="loading"><div class="nfx-stroke" aria-hidden="true"></div>
 <script>document.documentElement.classList.add('js')</script>
@@ -479,28 +480,40 @@ html.wipe-rev::view-transition-group(nfx-stroke){animation-name:nfxStrokeR}
 <div class="bg" aria-hidden="true"></div>
 <div id="kfLayer" aria-hidden="true"></div>
 
-<nav class="topbar">
-  <a class="mag lang" id="langBtn" href="#" data-cursor="link" lang="ar">عربي</a>
+<nav class="topbar"><div class="tb-in glass">
+  <a class="tb-logo" href="#top" aria-label="NFX Motion" data-cursor="link"><span class="nfx-logo"></span></a>
   <div class="chips" id="chips" aria-label="Sections"></div>
   <span class="tb-right">
-    <a class="mag tl" href="nfxtimeline/" data-cursor="link">NFX Timeline</a>
-    <a class="mag" id="topIg" target="_blank" rel="noopener" data-cursor="link">Instagram</a>
+    <a class="lang" id="langBtn" href="#" data-cursor="link" lang="ar">عربي</a>
+    <a id="topIg" target="_blank" rel="noopener" data-cursor="link">Instagram</a>
+    <a class="tl" href="nfxtimeline/" data-cursor="link">NFX Timeline</a>
   </span>
-</nav>
+</div></nav>
 
 <header class="hero" id="top">
+  <div class="hero-text">
   <div class="hello fade d1" data-i18n="hello">Welcome To</div>
   <h1 class="name has-logo" id="name" aria-label="NFX Motion"><span class="nfx-logo" role="img" aria-label="NFX Motion"></span></h1>
   <div class="portfolio fade d2" data-i18n="portfolio">Portfolio</div>
   <p class="intro fade d3" data-i18n-html="intro">Hi, I'm Yaman — known as <em>NFX Motion</em>.<br>
     Motion Graphics Designer · Video Editor · 3D Animator · AI Filmmaker.</p>
-  <ol class="index fade d3" id="index" aria-label="Sections"></ol>
+  <div class="hero-cta fade d3">
+    <a class="btn" href="#selected-works" data-cursor="link" data-i18n="seeWork">See my work</a>
+    <a class="btn btn-ghost" href="#contact" data-cursor="link" data-i18n="contactMe">Contact me</a>
+  </div>
+  </div>
+  <div class="hero-media fade d3"><div class="frame">
+    <video id="reel" src="media/reel.mp4" poster="media/reel.jpg" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Short reel of my work"></video>
+    <button class="loop-btn glass" id="reelBtn" type="button" data-cursor="link"></button>
+  </div></div>
   <div class="stage" id="stage" aria-hidden="true">
     <div class="stage-move" id="stageMove">
       <svg class="paths" id="paths"></svg>
     </div>
   </div>
 </header>
+
+<div class="wrap"><ol class="index fade d3" id="index" aria-label="Sections"></ol></div>
 
 <div class="wrap intro-reels" id="introReels"></div>
 
@@ -574,7 +587,7 @@ html.wipe-rev::view-transition-group(nfx-stroke){animation-name:nfxStrokeR}
       selDesc:'A curated collection of videos showcasing some of my favorite projects',
       aboutTitle:'About me', contactTitle:'Let\'s work together',
       contactText:'For projects and collaborations, message me on Instagram or WhatsApp.',
-      backTop:'Back to top', watchFull:'Watch full video', watch:'Watch', soon:'Soon', toggle:'عربي',
+      backTop:'Back to top', seeWork:'See my work', contactMe:'Contact me', watchFull:'Watch full video', watch:'Watch', soon:'Soon', toggle:'عربي',
       tlText:'My own Blender add-on: an After Effects style layer timeline inside Blender.', tlBtn:'Visit NFX Timeline →' },
     ar: { hello:'أهلاً بك في', portfolio:'معرض أعمالي',
       intro:'مرحباً، أنا يمان — المعروف باسم <em>NFX Motion</em>.<br>مصمم موشن غرافيك · مونتير · مصمم أنيميشن ثلاثي الأبعاد · صانع أفلام بالذكاء الاصطناعي.',
@@ -582,7 +595,7 @@ html.wipe-rev::view-transition-group(nfx-stroke){animation-name:nfxStrokeR}
       selDesc:'مجموعة مختارة من الفيديوهات تعرض بعضاً من أعمالي المفضلة',
       aboutTitle:'عنّي', contactTitle:'لنعمل معاً',
       contactText:'للمشاريع والتعاون، راسلني على إنستغرام أو واتساب.',
-      backTop:'العودة للأعلى', watchFull:'شاهد الفيديو كاملاً', watch:'شاهد', soon:'قريباً', toggle:'English',
+      backTop:'العودة للأعلى', seeWork:'شاهد أعمالي', contactMe:'تواصل معي', watchFull:'شاهد الفيديو كاملاً', watch:'شاهد', soon:'قريباً', toggle:'English',
       tlText:'إضافتي الخاصة لبلندر: تايم لاين بطبقات على طريقة After Effects داخل بلندر.', tlBtn:'ادخل إلى NFX Timeline ←' }
   };
   var LANG = 'en';
@@ -1032,6 +1045,20 @@ html.wipe-rev::view-transition-group(nfx-stroke){animation-name:nfxStrokeR}
 
   }
 
+  /* ================= Hero reel: plays while it is on screen, with its own pause button ================= */
+  (function(){
+    var v = document.getElementById('reel'), b = document.getElementById('reelBtn'), off = reduce;
+    function icon(){
+      b.innerHTML = v.paused ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
+      b.setAttribute('aria-label', v.paused ? 'Play the reel' : 'Pause the reel');
+    }
+    function go(){ var p = v.play(); if (p) p.catch(function(){}); }
+    v.addEventListener('play', icon); v.addEventListener('pause', icon); icon();
+    b.addEventListener('click', function(){ off = !v.paused; if (off) v.pause(); else go(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ if (es[0].isIntersecting){ if (!off) go(); } else v.pause(); }, {threshold:.2}).observe(v);
+    else if (!off) go();
+  })();
+
   /* ================= Links, contact, clients, about (from works.js) ================= */
   var C = window.CONTACT || {};
   var igUser = (C.instagram || '').replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/\/.*$/,'');
@@ -1174,7 +1201,8 @@ html.wipe-rev::view-transition-group(nfx-stroke){animation-name:nfxStrokeR}
   }
 })();
 </script>
-<script>try{if(location.hostname==="nfxmotion.com")navigator.sendBeacon("https://count.nfxmotion.com/hit","home")}catch(e){}</script>
-<script src="nfxtimeline/js/fx.js?v=5"></script>
+<script>try{sessionStorage.setItem("nfxFolio","1")}catch(e){}   /* tells the store page to show its way back here */
+try{if(location.hostname==="nfxmotion.com"&&!/^\/preview/.test(location.pathname))navigator.sendBeacon("https://count.nfxmotion.com/hit","home")}catch(e){}</script>
+<script src="nfxtimeline/js/fx.js?v=6"></script>
 </body>
 </html>
