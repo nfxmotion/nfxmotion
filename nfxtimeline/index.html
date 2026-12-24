@@ -4,111 +4,113 @@
 <meta charset="utf-8">
 <script>/* nfxmotion.com/nfxtimeline without the last "/" would break the relative links */
 if (/\/nfxtimeline$/i.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NFX Timeline — a motion designer's timeline for Blender</title>
-<meta name="claude:search" content="Store website preview for NFX Timeline, a Blender add-on that adds a layer-based motion design timeline. Visitors read about 15 features, compare three packages, pick a Blender version and package, and pay with PayPal. Dark product landing page with orange accents, pricing cards and FAQ.">
-
-<meta name="description" content="NFX Timeline brings a layer-based motion design timeline into Blender: layers, keyframe tools, bounce, motion paths, shapes and more.">
+<meta name="claude:search" content="Store page for NFX Timeline, a Blender add-on that adds a layer-based motion design timeline. Visitors watch real recordings from Blender, compare three packages, try an interactive easing demo and pay with Stripe. Dark product landing page with orange accents.">
+<meta name="description" content="NFX Timeline brings a layer-based motion design timeline into Blender: layers, keyframe tools, bounce, motion paths, shapes and more. One-time payment from $29.">
+<meta property="og:title" content="NFX Timeline for Blender">
+<meta property="og:description" content="A real layer timeline for motion design, inside Blender.">
+<meta property="og:image" content="https://nfxmotion.com/nfxtimeline/media/new/hero.jpg">
+<meta name="theme-color" content="#101114">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=7"><script>try{var w=sessionStorage.getItem("nfxWipe"),h=document.documentElement;if(w){if(w=="r")h.classList.add("wipe-rev");h.classList.add(window.CSSViewTransitionRule?"vt-run":"wipe-in")}addEventListener("pagereveal",function(e){var d=function(){h.classList.remove("vt-run","wipe-rev")};if(e.viewTransition){e.viewTransition.finished.finally(d);setTimeout(d,1500)}else h.classList.remove("vt-run")})}catch(e){}</script>
+<script>/* the link back to the portfolio shows only to visitors who came from it; a direct link opens the add-on page alone */
+try{var r=document.referrer?new URL(document.referrer):0;if(r&&r.origin==location.origin&&!/\/nfxtimeline(\/|$)/i.test(r.pathname))sessionStorage.setItem("nfxFolio","1");if(sessionStorage.getItem("nfxFolio"))document.documentElement.classList.add("from-folio")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/store.css?v=3"><script>try{var w=sessionStorage.getItem("nfxWipe"),h=document.documentElement;if(w){if(w=="r")h.classList.add("wipe-rev");h.classList.add(window.CSSViewTransitionRule?"vt-run":"wipe-in")}addEventListener("pagereveal",function(e){var d=function(){h.classList.remove("vt-run","wipe-rev")};if(e.viewTransition){e.viewTransition.finished.finally(d);setTimeout(d,1500)}else h.classList.remove("vt-run")})}catch(e){}</script>
 </head>
-<body><div class="nfx-stroke" aria-hidden="true"></div>
+<body id="top"><div class="nfx-stroke" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="strip"><div class="wrap strip-in"><a href="../">&larr; NFX Motion</a><span class="sep">/</span><span class="here">NFX Timeline</span><span class="tagx">Blender add-on</span></div></div>
+<div class="strip"><div class="wrap strip-in"><a href="../">&larr; NFX Motion</a><span class="sep">/</span><span class="here">NFX Timeline</span></div></div>
+
 <header class="nav">
-  <div class="wrap nav-in">
-    <a class="logo" href="#top"><img src="img/logo.svg" alt="NFX Timeline"></a>
-    <nav>
-      <a href="#guide">Guide</a>
+  <div class="nav-in glass">
+    <a class="logo" href="#top"><img src="img/logo.svg" alt="NFX Timeline" width="92" height="40"></a>
+    <nav aria-label="Main">
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
+      <a href="#try">Try the easing</a>
       <a href="#faq">FAQ</a>
       <a href="account/">My License</a>
-      <a class="btn btn-sm" href="#buy" id="nav-buy">Coming soon</a>
     </nav>
+    <a class="btn btn-sm" href="#pricing" id="nav-buy">Buy now</a>
+    <details class="menu"><summary aria-label="Menu"><i></i><i></i></summary>
+      <div class="menu-pop">
+        <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#try">Try the easing</a><a href="#faq">FAQ</a><a href="account/">My License</a>
+      </div>
+    </details>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
-  <!-- HERO -->
-  <section class="hero wrap">
+  <section class="hero">
     <div class="hero-text">
-      <img class="hero-logo" src="img/logo.svg" alt="NFX Timeline">
-      <p class="eyebrow">Blender add-on · 5.0 to 5.3</p>
-      <h1>Animate in Blender<br>like a motion designer.</h1>
-      <p class="lead">NFX Timeline turns Blender's timeline into a layer timeline: every object is a layer, every property has its own row, and bounce, easing and motion paths are one click away.</p>
+      <p class="eyebrow">Add-on for Blender 5.0 to 5.3</p>
+      <h1>A real layer timeline for motion design in Blender</h1>
+      <p class="lead">Every object is a layer, every property has its own row, and bounce, easing and motion paths are one click away.</p>
       <div class="hero-cta">
-        <a class="btn" href="#buy" id="hero-buy">Coming soon — launch price from $29</a>
-        <a class="btn btn-ghost" href="#features">See every feature</a>
+        <a class="btn" href="#pricing" id="hero-buy">Buy now, from $29</a>
+        <button class="btn btn-ghost" id="film-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch the film <small>0:55</small></button>
       </div>
-      <p class="social" id="social"></p>
+      <p class="hero-note">One-time payment. 7-day money-back guarantee.</p>
     </div>
-    <div class="hero-video">
-      <div id="launch-slot" class="slot slot-launch">Launch video<br><small>16:9 · media/launch.mp4</small></div>
+    <div class="hero-media">
+      <div class="frame">
+        <video id="hero-loop" muted loop playsinline preload="metadata" poster="media/new/hero.jpg" width="1280" height="720" aria-label="Screen recording of NFX Timeline inside Blender"></video>
+        <button class="loop-btn glass" id="hero-pause" type="button" aria-label="Pause the preview"></button>
+      </div>
+      <p class="cap">Recorded live in Blender. Every move here is made with the add-on.</p>
     </div>
   </section>
 
-  <!-- QUICK GUIDE -->
-  <section id="guide" class="wrap section">
-    <h2>Quick guide</h2>
-    <p class="sub">A short walkthrough of NFX Timeline: from your first layer to a finished animation.</p>
-    <div id="guide-slot" class="slot slot-guide"><div>Quick guide video<br><small>Coming soon</small></div></div>
-  </section>
-
-  <!-- FEATURES -->
   <section id="features" class="wrap section">
-    <h2>Every feature, in one minute each</h2>
-    <p class="sub">Each tool is shown with a short screen recording from inside Blender. The badge says which package includes it.</p>
-    <div id="feature-list" class="features"></div>
+    <h2>What you will use every day</h2>
+    <p class="sub">Real recordings from inside Blender.</p>
+    <div id="top-features" class="features"></div>
+    <div class="more-row"><button class="btn btn-ghost" id="more-btn" type="button" aria-expanded="false" aria-controls="library"></button></div>
+    <div id="library" hidden>
+      <div class="chips" id="chips" role="group" aria-label="Filter features"></div>
+      <div id="all-features" class="features small"></div>
+    </div>
   </section>
 
-  <!-- PRICING -->
   <section id="pricing" class="section band">
+    <span id="buy"></span>
     <div class="wrap">
       <h2>Pick your package</h2>
-      <p class="sub">One-time payment. No subscription. All future updates are free.</p>
+      <p class="sub">Pay once, keep it. All future updates for your package are free.</p>
       <div id="price-cards" class="cards"></div>
-      <div class="compare-wrap">
+      <noscript><p>One-time payment from $29. Please turn on JavaScript to see the three packages.</p></noscript>
+      <ul class="facts">
+        <li><b>7-day money back</b><span>Write to us and you get a full refund.</span></li>
+        <li><b>2 computers</b><span>One license, for example a desktop and a laptop.</span></li>
+        <li><b>By email in about a minute</b><span>Your download and license key.</span></li>
+        <li><b>Checkout by Stripe</b><span>Card, plus Apple Pay and Google Pay where available.</span></li>
+      </ul>
+      <details class="cmp-box"><summary>Compare every feature</summary>
         <table id="compare" class="compare"></table>
-      </div>
+      </details>
     </div>
   </section>
 
-  <!-- BUY / CONFIGURATOR -->
-  <section id="buy" class="wrap section">
-    <h2>Get your copy</h2>
-    <p class="sub">Pick a package. You'll see exactly what you get before you pay: every feature has its own demo video above. Every package comes with a 7-day money-back guarantee.</p>
-
-    <div class="buy">
-      <div class="buy-steps">
-        <div class="step">
-          <div class="step-n">1</div>
-          <div class="step-body">
-            <h3>Package</h3>
-            <div id="pkg-pick" class="pkg-pick"></div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-n">2</div>
-          <div class="step-body">
-            <h3>Payment</h3>
-            <div class="pay-panel">
-              <p id="pay-note"><b>NFX Timeline is not on sale yet.</b> We're putting the final touches on the launch, and checkout opens very soon. Follow NFX Timeline on Instagram to hear the moment it's out.</p>
-              <div class="paypal-box">
-                <span id="buy-btn" class="btn btn-buy" aria-disabled="true" style="opacity:.55;cursor:default">Coming soon</span>
-                <p class="offline-note">Prices are in USD. Your download (builds for Blender 5.0, 5.1, 5.2 and 5.3) and your license key will arrive by email right after payment.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <aside class="summary" id="summary"></aside>
-    </div>
+  <section id="try" class="wrap section">
+    <h2>Try the easing yourself</h2>
+    <p class="sub">Drag the curve or the second keyframe. The presets, sliders and curve math are the ones in the add-on.</p>
+    <div id="lab" class="lab"></div>
   </section>
 
-  <!-- FAQ -->
+  <section id="guide" class="wrap section">
+    <h2>Working in three steps</h2>
+    <ol class="steps">
+      <li><b>Install the zip</b><p>Edit &gt; Preferences &gt; Get Extensions &gt; the arrow at the top right &gt; Install from Disk.</p></li>
+      <li><b>Activate your key</b><p>In the 3D View, open the N panel &gt; NFX &gt; License and paste the key from your email.</p></li>
+      <li><b>Start animating</b><p>Your objects are already layers. Pick one, set two keys and shape the ease.</p></li>
+    </ol>
+    <div id="guide-slot"></div>
+  </section>
+
   <section id="faq" class="wrap section">
     <h2>Questions</h2>
     <div class="faq">
@@ -133,7 +135,7 @@ if (/\/nfxtimeline$/i.test(location.pathname)) location.replace(location.pathnam
       <details><summary>Refunds?</summary>
         <p>7-day money-back guarantee: write to us within 7 days of purchase and you get a full refund, no questions asked. The license is then turned off, and scenes you already made keep opening and rendering.</p></details>
     </div>
-    <div class="contact"><p>Still have a question, or need help? Email us at <a class="mail" href="#"></a>. We usually answer within a day.</p></div>
+    <p class="contact">Still have a question, or need help? Email us at <a class="mail" href="#"></a>. We usually answer within a day.</p>
   </section>
 
 </main>
@@ -141,21 +143,31 @@ if (/\/nfxtimeline$/i.test(location.pathname)) location.replace(location.pathnam
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <img class="foot-logo" src="img/logo.svg" alt="NFX Timeline">
+      <img class="foot-logo" src="img/logo.svg" alt="NFX Timeline" width="128" height="56">
       <p class="muted" id="credits">Made by Yaman · NFX Motion</p>
       <p class="muted small" id="seller-line"></p>
-      <p class="mail-line">Support: <a class="mail" href="#"></a></p>
+      <p>Support: <a class="mail" href="#"></a></p>
     </div>
-    <div class="foot-links">
+    <div class="foot-links" id="foot-links">
       <a href="legal.html#terms">Terms</a>
       <a href="legal.html#privacy">Privacy</a>
       <a href="legal.html#refunds">Refunds</a>
       <a href="account/">My License</a>
     </div>
-    <p class="muted small">Blender is a registered trademark of the Blender Foundation. NFX Timeline is an independent product and is not made or endorsed by the Blender Foundation.</p>
+    <p class="muted small full">Blender is a registered trademark of the Blender Foundation. NFX Timeline is an independent product and is not made or endorsed by the Blender Foundation. Prices are in USD.</p>
   </div>
 </footer>
 
-<script src="js/data.js?v=9"></script>
-<script src="js/app.js?v=9"></script><script src="js/fx.js?v=5"></script></body>
+<div class="buybar glass" id="buybar" hidden>
+  <div><b id="bar-price"></b><span>One-time payment</span></div>
+  <a class="btn" href="#pricing">Choose package</a>
+</div>
+
+<dialog id="film" aria-label="Launch film"><button class="x glass" type="button" aria-label="Close">&times;</button><div id="film-slot"></div></dialog>
+
+<script src="js/data.js?v=10"></script>
+<script src="js/player.js?v=1"></script>
+<script src="js/lab.js?v=1"></script>
+<script src="js/store.js?v=3"></script>
+<script src="js/fx.js?v=6"></script></body>
 </html>
