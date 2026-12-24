@@ -64,7 +64,7 @@
 
   /* further down: reveal when scrolled into view (cards come from app.js, so wait a tick) */
   setTimeout(function () {
-    var later = q('.section h2, .section .sub, .cards > *, .features > *, .compare-wrap, .slot-guide, #buy > *:not(h2):not(.sub), #faq details, .foot')
+    var later = q('.section h2, .section .sub, .features > *, .compare-wrap, .slot-guide, #buy > *:not(h2):not(.sub), #faq details, .foot')
       .filter(function (el) { return !el.classList.contains('fx'); });
     if (!('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function (es) {
