@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>NFX Motion Portfolio</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script>try{var w=sessionStorage.getItem("nfxWipe"),h=document.documentElement;if(w){if(w=="r")h.classList.add("wipe-rev");h.classList.add(window.CSSViewTransitionRule?"vt-run":"wipe-in")}addEventListener("pagereveal",function(e){var d=function(){h.classList.remove("vt-run","wipe-rev")};if(e.viewTransition){e.viewTransition.finished.finally(d);setTimeout(d,1500)}else h.classList.remove("vt-run")})}catch(e){}</script>
+<meta name="claude:search" content="Preview of a motion designer's video portfolio, restyled in dark grey with orange accents, with a large playing video of a Blender add-on in the middle of the selected works. Visitors browse reels by category and click into the NFX Timeline add-on store, which has a strip linking back.">
+
+<meta name="description" content="Motion graphics, video editing, 3D animation and AI films by Yaman (NFX Motion).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NFX Motion">
+<meta property="og:title" content="NFX Motion — Yaman's Portfolio">
+<meta property="og:description" content="Motion graphics, video editing, 3D animation and AI films.">
+<meta property="og:url" content="https://nfxmotion.com/">
+<meta property="og:image" content="https://nfxmotion.com/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nfxmotion.com/images/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#141518;
+    --navy:#1b1d21;
+    --blue:#30343b;
+    --electric:#ffb347;
+    --gold:#ff7a3d;
+    --white:#ffffff;
+    --soft:#9aa0aa;
+    --pill:rgba(255,255,255,.14);
+    --gap:clamp(14px,3vw,40px);
+    --ease:cubic-bezier(.7,0,.2,1);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Montserrat","Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--white);background:var(--black);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body.loading{overflow:hidden}
+  a{color:inherit}
+
+  /* ---------- Background ---------- */
+  .bg{position:fixed;inset:0;z-index:-2;overflow:hidden;
+    background:#141518}
+  .bg::before,.bg::after{content:"";position:absolute;inset:-25%;will-change:transform}
+  .bg::before{background:
+      radial-gradient(38% 30% at 22% 62%, rgba(255,122,61,.07), transparent 70%),
+      radial-gradient(30% 26% at 88% 38%, rgba(255,179,71,.04), transparent 70%);
+    animation:drift1 38s ease-in-out infinite alternate}
+  .bg::after{background:
+      radial-gradient(34% 24% at 70% 88%, rgba(255,122,61,.05), transparent 70%),
+      radial-gradient(22% 18% at 40% 40%, rgba(255,255,255,.02), transparent 70%);
+    animation:drift2 46s ease-in-out infinite alternate}
+  @keyframes drift1{to{transform:translate(6%,-5%) scale(1.08)}}
+  @keyframes drift2{from{transform:scale(1.05)}to{transform:translate(-7%,4%) scale(.96)}}
+
+  /* ---------- Scroll playhead (top) ---------- */
+  .playhead{position:fixed;top:0;left:0;height:2px;width:100%;z-index:60;
+    background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
+
+  /* ---------- Loader ---------- */
+  #loader{position:fixed;inset:0;z-index:100;background:#141518;
+    display:grid;place-items:center;
+    transition:transform .65s var(--ease);
+    animation:loaderSafety 0s 5s forwards}
+  #loader.done{transform:translateY(-100%)}
+  @keyframes loaderSafety{to{transform:translateY(-100%)}}
+  .ld-inner{text-align:center}
+  .ld-name{font-weight:800;font-style:italic;color:var(--gold);
+    font-size:clamp(1.6rem,5vw,3rem)}
+  /* NFX Motion logo (images/nfxmotion-logo.png is a white-on-transparent mask, painted with an orange gradient) */
+  .nfx-logo{display:block;aspect-ratio:712/465;
+    background:linear-gradient(120deg,#ff6a2b 0%,#ff7a3d 25%,#ffb347 50%,#ff7a3d 75%,#ff6a2b 100%);background-size:220% 100%;
+    -webkit-mask:url(/images/nfxmotion-logo.png) center/contain no-repeat;mask:url(/images/nfxmotion-logo.png) center/contain no-repeat;
+    animation:nfxLogoShine 7s ease-in-out infinite alternate}
+  @keyframes nfxLogoShine{from{background-position:0% 50%}to{background-position:100% 50%}}
+  .ld-name.nfx-logo{width:clamp(110px,22vw,190px);margin:0 auto}
+  .name.has-logo{display:block;margin:.1em auto .25em;font-size:0;line-height:0}
+  .name.has-logo .nfx-logo{width:clamp(160px,28vw,330px);margin:0 auto;filter:drop-shadow(0 10px 30px rgba(255,122,61,.18));
+    opacity:0;transform:translateY(34px) scale(.94);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .ready .name.has-logo .nfx-logo{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.nfx-logo{animation:none}.name.has-logo .nfx-logo{opacity:1;transform:none;transition:none}}
+  .ld-count{margin-top:.6em;font-weight:300;font-size:clamp(.9rem,1.6vw,1.1rem);
+    font-variant-numeric:tabular-nums;color:var(--soft)}
+  .ld-bar{margin:14px auto 0;width:min(240px,60vw);height:1px;background:rgba(255,255,255,.15);overflow:hidden}
+  .ld-bar i{display:block;height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
+
+  /* ---------- Cursor: an After Effects easy-ease keyframe with an echo trail ---------- */
+  .kf{position:fixed;left:0;top:0;pointer-events:none;z-index:90;display:none;will-change:transform}
+  .has-cursor .kf{display:block}
+  .has-cursor, .has-cursor a, .has-cursor [data-cursor]{cursor:none}
+  .kf svg{display:block;width:16px;height:22px;margin:-11px 0 0 -8px;overflow:visible;
+    transition:transform .45s var(--ease-out)}
+  .kf path{fill:var(--gold);stroke:rgba(20,21,24,.6);stroke-width:1;transition:fill .2s}
+  .kf-main svg{filter:drop-shadow(0 0 3px rgba(255,122,61,.45))}
+  .kf-ghost path{stroke:none}
+  .kf-tag{position:absolute;left:22px;top:-11px;white-space:nowrap;
+    font-size:.72rem;font-weight:700;color:#141518;background:var(--gold);
+    padding:.3em .7em;border-radius:4px;opacity:0;transform:translateX(-6px);
+    transition:opacity .25s,transform .35s var(--ease-out)}
+  .kf-main.m-watch svg{transform:scale(1.6)}
+  .kf-main.m-watch .kf-tag{opacity:1;transform:none}
+  .kf-main.m-link svg{transform:scale(1.35) rotate(90deg)}
+  .kf-main.m-name svg{transform:scale(1.8) rotate(90deg)}
+  .kf-main.down path{fill:var(--electric)}
+
+  .wrap{width:min(1100px,100% - 2*clamp(16px,5vw,56px));margin-inline:auto}
+
+  /* ---------- Top bar ---------- */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:calc(16px + env(safe-area-inset-top,0px)) clamp(16px,4vw,40px) 16px;
+    pointer-events:none}
+  .topbar a{pointer-events:auto;text-decoration:none;font-weight:700;font-size:.9rem;
+    padding:.55em 1em;border-radius:999px;background:rgba(27,29,33,.45);
+    border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    display:inline-block;transition:color .3s,border-color .3s}
+  .topbar a:hover{color:var(--gold);border-color:rgba(255,122,61,.5)}
+  .topbar .lang{min-width:74px;text-align:center}
+  .topbar > a{flex-shrink:0;white-space:nowrap}
+  .chips{pointer-events:auto;display:flex;gap:4px;padding:4px;border-radius:999px;max-width:calc(100% - 230px);overflow-x:auto;scrollbar-width:none;
+    background:rgba(27,29,33,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    opacity:0;transform:translateY(-14px);transition:opacity .45s var(--ease-out),transform .45s var(--ease-out)}
+  .chips::-webkit-scrollbar{display:none}
+  .chips.show{opacity:1;transform:none}
+  .chips:not(.show){pointer-events:none}
+  .topbar .chips a{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;
+    padding:.5em .9em;font-weight:600;font-size:.78rem;white-space:nowrap;color:var(--soft);border-radius:999px;
+    transition:background-color .3s,color .3s}
+  .topbar .chips a sup{font-size:.62rem;margin-left:.3em;opacity:.7}
+  .topbar .chips a.on{background:var(--gold);color:#141518}
+  .topbar .chips a:hover{color:var(--white)}
+  .topbar .chips a.on:hover{color:#141518}
+  a:focus-visible,.card:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding-top:calc(clamp(90px,14vh,140px) + env(safe-area-inset-top,0px));
+    padding-bottom:clamp(60px,10vh,110px);text-align:center;overflow:hidden}
+  .hero > *:not(.stage){position:relative;z-index:1}
+
+  /* Stage: a gold square animated between keyframes with After Effects' Easy Ease */
+  .stage{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .stage-move{position:absolute;inset:0;transition:transform 1.2s var(--ease-out)}
+  .sq,.sq-ghost{position:absolute;left:0;top:0;width:var(--sq,26px);height:var(--sq,26px);margin:calc(var(--sq,26px) / -2) 0 0 calc(var(--sq,26px) / -2);
+    border-radius:5px;will-change:transform}
+  .sq{background:var(--gold);box-shadow:0 0 10px rgba(255,122,61,.35)}
+  .sq-ghost{border:1.5px solid rgba(255,122,61,.9)}
+  .path-dots circle{fill:rgba(255,255,255,.35)}
+  .path-line{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1;stroke-dasharray:3 6}
+  .stage svg.paths{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+  @media (max-width:699px){ .hero{padding-bottom:150px} .sq,.sq-ghost{--sq:20px} }
+  .hello{font-weight:300;font-size:clamp(1.1rem,2.6vw,1.8rem);letter-spacing:.02em}
+  .name{display:inline-block;margin:.08em 0 .1em;font-size:clamp(3.2rem,12.5vw,10rem);line-height:1.05;white-space:nowrap}
+  .name .ch{display:inline-grid;vertical-align:top;
+    clip-path:inset(-.05em -.45em -.14em -.45em)}
+  .name .ch > span{grid-area:1/1;display:block;width:max-content;justify-self:center;transition:transform .55s var(--ease)}
+  .name.measured .ch{width:var(--wa)}
+  .name.measured .ch.on{width:var(--wb)}
+  .name .a{font-weight:900;font-style:italic;color:var(--gold);text-shadow:0 0 18px rgba(255,122,61,.22)}
+  .name .b{font-style:normal;font-weight:200;color:#fff;
+    transform:translateY(125%);text-align:center}
+  .name .ch.on .a{transform:translateY(-125%)}
+  .name .ch.on .b{transform:translateY(0)}
+  .name .sp{display:inline-block;width:.28em}
+  .name .ch{opacity:0;transform:translateY(40%)}
+  .ready .name .ch{opacity:1;transform:none;
+    transition:opacity .8s var(--ease-out),transform 1s var(--ease-out),width .55s var(--ease);
+    transition-delay:calc(var(--i) * 45ms),calc(var(--i) * 45ms),0s}
+  .portfolio{font-weight:600;font-size:clamp(1.3rem,3.2vw,2.3rem)}
+  .intro{margin-top:clamp(14px,2.5vh,24px);font-size:clamp(.85rem,1.6vw,1.05rem);line-height:1.7;color:var(--soft)}
+  .intro em{color:var(--gold);font-weight:700}
+  .index{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+    max-width:900px;margin:clamp(22px,4vh,36px) auto 0}
+  .index a{display:flex;align-items:baseline;gap:.55em;text-decoration:none;
+    padding:.6em 1.05em;border-radius:999px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(27,29,33,.35);font-size:clamp(.78rem,1.3vw,.9rem);font-weight:600;
+    transition:border-color .3s,background-color .3s,color .3s}
+  .index a b{color:var(--gold);font-weight:700;font-size:.85em;font-variant-numeric:tabular-nums}
+  .index a i{font-style:normal;font-weight:500;font-size:.8em;color:var(--soft)}
+  .index a:hover{border-color:var(--gold);background:rgba(255,122,61,.1)}
+  .fade{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease-out),transform 1s var(--ease-out)}
+  .ready .fade{opacity:1;transform:none}
+  .ready .fade.d1{transition-delay:.15s}.ready .fade.d2{transition-delay:.55s}.ready .fade.d3{transition-delay:.7s}
+
+  /* ---------- Video cards ---------- */
+  .block{position:relative}
+  .group{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);margin-bottom:var(--gap)}
+  .group[hidden]{display:none}
+  .card{position:relative;display:block;text-decoration:none;color:inherit;perspective:900px}
+  .wide .card{width:calc(50% - var(--gap)/2);max-width:420px;aspect-ratio:16/9}
+  .tall .card{width:calc(25% - var(--gap)*3/4);max-width:190px;aspect-ratio:9/16}
+  .tall.big .card{width:calc(20% - var(--gap)*4/5);max-width:220px}
+  @media (max-width:900px){ .tall.big .card{width:calc(33.333% - var(--gap)*2/3);max-width:240px} }
+  .wide.has-square{flex-wrap:nowrap;align-items:center}
+  .wide.has-square .card{width:calc((100% - 2*var(--gap)) * .35);max-width:none}
+  .wide.has-square .card.square{width:calc((100% - 2*var(--gap)) * .30);aspect-ratio:1/1}
+
+  /* a landscape work with the word "big" in works.js gets its own large row */
+  .group.hero-row .card{width:100%;max-width:860px;aspect-ratio:16/9}
+
+  .tilt{position:absolute;inset:0;border-radius:8px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.05);
+    box-shadow:0 0 6px rgba(255,255,255,.14);
+    transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--ts,1));
+    transition:transform .5s var(--ease-out), box-shadow .4s, opacity .45s, filter .45s;
+    will-change:transform}
+  .card.hot .tilt{--ts:1.05;transition:transform .12s linear, box-shadow .4s, opacity .45s, filter .45s;
+    box-shadow:0 0 12px rgba(255,255,255,.28)}
+  .card video{width:100%;height:100%;object-fit:cover;display:block}
+  .glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
+    background:radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,.28), transparent 45%)}
+  .card.hot .glare{opacity:1}
+  .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 8px 8px;text-align:center;
+    font-style:italic;font-weight:600;font-size:clamp(.55rem,1vw,.78rem);
+    background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
+  .watch{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+    background:rgba(0,0,0,.35);opacity:0;transition:opacity .3s;
+    font-weight:700;font-size:clamp(.7rem,1.2vw,.95rem)}
+  .watch span{padding:.55em 1.2em;border:1px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(0,0,0,.35)}
+  a.card:focus-visible .watch{opacity:1}
+  /* Without the custom cursor (keyboard / no JS), show the classic label */
+  html:not(.has-cursor) a.card.hot .watch{opacity:1}
+
+  /* Spotlight: hovering one work dims the others in the same block */
+  .block:has(.card.hot) .card:not(.hot) .tilt{opacity:.38;filter:saturate(.35) brightness(.8)}
+
+  .card.spare,.card.gone{display:none}
+  .card.empty video{display:none}
+  .card.missing .tilt::before{content:attr(data-missing);position:absolute;inset:0;display:grid;place-items:center;
+    padding:10px;text-align:center;font-size:.7rem;color:var(--soft)}
+  .card.soon .tilt{border-style:dashed;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.03);box-shadow:0 0 8px rgba(255,255,255,.12)}
+  .card.soon .cap{background:none;color:var(--soft)}
+
+  /* Matte-wipe reveal (sections below the featured works) */
+  .js .rv .tilt{clip-path:inset(100% 0 0 0 round 8px)}
+  .js .rv .tilt video{transform:scale(1.25);transition:transform 1.4s var(--ease-out)}
+  .js .rv.in .tilt{clip-path:inset(0 0 0 0 round 8px);
+    transition:transform .5s var(--ease-out), box-shadow .4s, opacity .45s, filter .45s, clip-path 1.05s var(--ease);
+    transition-delay:0s,0s,0s,0s,var(--d,0ms)}
+  .js .rv.in .tilt video{transform:none;transition-delay:var(--d,0ms)}
+  .js .rv.done .tilt{clip-path:none}
+
+  /* ---------- Sections: header + timeline ruler as the divider ---------- */
+  section{padding:clamp(48px,9vh,96px) 0 clamp(8px,2vh,20px);scroll-margin-top:70px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+  .sec-title{display:flex;align-items:baseline;gap:.55em}
+  .sec-no{font-weight:700;color:var(--gold);font-size:clamp(.9rem,1.6vw,1.1rem);font-variant-numeric:tabular-nums}
+  .sec-head h2{font-weight:800;font-size:clamp(1.7rem,4.6vw,3.2rem);line-height:1.05;letter-spacing:-.01em}
+  .sec-head h2 .w{display:inline-block;clip-path:inset(-.15em -.3em)}
+  .sec-head h2 .w > span{display:inline-block}
+  .js .sec-head h2 .w > span{transform:translateY(115%);transition:transform .9s var(--ease-out);transition-delay:calc(var(--i) * 18ms)}
+  .js section.in .sec-head h2 .w > span{transform:none}
+  .sec-count{font-size:clamp(.8rem,1.3vw,.95rem);color:var(--soft);padding-bottom:.35em;font-variant-numeric:tabular-nums}
+  .sec-desc{margin-top:.6em;max-width:34em;color:var(--soft);font-size:clamp(.88rem,1.5vw,1rem);line-height:1.6}
+
+  .ruler{position:relative;height:16px;margin:clamp(14px,2.4vh,22px) 0 clamp(26px,4.5vh,44px);
+    border-bottom:1px solid rgba(255,255,255,.4);
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 1px, transparent 1px 60px) left bottom/100% 11px no-repeat,
+      repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 1px, transparent 1px 12px) left bottom/100% 5px no-repeat;
+    transform-origin:0 50%}
+  .js .ruler{transform:scaleX(0);transition:transform 1.3s var(--ease)}
+  .js section.in .ruler{transform:none}
+  .ruler svg{position:absolute;bottom:-11px;width:12px;height:22px;overflow:visible}
+  .ruler svg path{fill:var(--gold)}
+  .ruler .k1{left:-6px;opacity:.55}
+  .ruler .k2{right:-6px;opacity:.55}
+  .ruler .kp{left:-6px;width:14px;height:24px;bottom:-12px;transform:translateX(var(--px,0px));
+    transition:transform .9s var(--ease-out),opacity .3s}
+  .ruler .kp path{filter:drop-shadow(0 0 3px rgba(255,122,61,.6))}
+  .ruler::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:var(--px,0px);
+    background:var(--gold);transition:width .9s var(--ease-out)}
+  .js .ruler svg{opacity:0;transform:scale(.3);transition:opacity .3s,transform .5s var(--ease-out);transition-delay:1.1s}
+  .js section.in .ruler svg{opacity:1;transform:none}
+  .js section.in .ruler .kp{transform:translateX(var(--px,0px));transition:transform .9s var(--ease-out),opacity .3s;transition-delay:0s,1.1s}
+  .js section.in .ruler .k1,.js section.in .ruler .k2{opacity:.55}
+
+  /* Intro videos (top of the page) */
+  .intro-reels{margin-top:clamp(8px,2vh,20px)}
+  .intro-reels .wide .card{max-width:520px}
+  .intro-reels .tall .card{max-width:260px}
+  .intro-reels:empty{display:none}
+
+  /* Clients marquee */
+  .clients{margin:clamp(40px,7vh,72px) auto 0;width:min(1100px,100% - 2*clamp(16px,5vw,56px));text-align:center}
+  .clients p{font-size:.85rem;color:var(--soft);margin-bottom:18px}
+  .marquee{overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .track{display:flex;width:max-content;animation:marq var(--marq,32s) linear infinite}
+  .marquee{touch-action:pan-y;cursor:grab}
+  .marquee.js-marq .track{animation:none;will-change:transform}
+  /* page wipe to/from the NFX Timeline store (same as nfxtimeline/css/style.css) */
+html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;visibility:hidden;background:#141518;
+  box-shadow:2px 0 0 #ff8a3d,-2px 0 0 #ff8a3d,0 0 26px 3px rgba(255,122,61,.35);transform:translateX(-103%);will-change:transform}
+html.wipe-go::after{visibility:visible;pointer-events:auto;animation:nfxWipeIn .42s cubic-bezier(.65,0,.35,1) forwards}
+html.wipe-go.wipe-rev::after{animation-name:nfxWipeInR}
+html.wipe-in::after{visibility:visible;transform:none}
+html.wipe-in.wipe-out::after{animation:nfxWipeOut .5s cubic-bezier(.65,0,.35,1) forwards}
+html.wipe-in.wipe-out.wipe-rev::after{animation-name:nfxWipeOutR}
+@keyframes nfxWipeIn{from{transform:translateX(-103%)}to{transform:translateX(0)}}
+@keyframes nfxWipeInR{from{transform:translateX(103%)}to{transform:translateX(0)}}
+@keyframes nfxWipeOut{from{transform:translateX(0)}to{transform:translateX(103%)}}
+@keyframes nfxWipeOutR{from{transform:translateX(0)}to{transform:translateX(-103%)}}
+/* one clean wipe: a single glowing stroke crosses the screen and the new page appears behind it
+   (cross-document View Transitions: Chrome/Edge 126+, Safari 18.2+; other browsers use the cover wipe above) */
+@view-transition{navigation:auto}
+.nfx-stroke{display:none}
+html.vt-run .nfx-stroke{display:block;position:fixed;top:0;left:0;width:2px;height:100vh;z-index:2147483001;pointer-events:none;
+  background:linear-gradient(180deg,#ffb347,#ff7a3d 50%,#ffb347);
+  box-shadow:0 0 12px 2px rgba(255,122,61,.55),0 0 38px 6px rgba(255,122,61,.18);view-transition-name:nfx-stroke}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:nfxReveal .9s cubic-bezier(.7,0,.25,1) both}
+html.wipe-rev::view-transition-new(root){animation-name:nfxRevealR}
+::view-transition-group(nfx-stroke){animation:nfxStroke .9s cubic-bezier(.7,0,.25,1) both}
+html.wipe-rev::view-transition-group(nfx-stroke){animation-name:nfxStrokeR}
+::view-transition-new(nfx-stroke){animation:none}
+@keyframes nfxReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes nfxRevealR{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes nfxStroke{from{transform:translateX(-6px)}to{transform:translateX(calc(100vw + 6px))}}
+@keyframes nfxStrokeR{from{transform:translateX(calc(100vw + 6px))}to{transform:translateX(-6px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+  @media (prefers-reduced-motion:reduce){html::after{display:none}}
+  .track > span{display:flex;align-items:center;flex-shrink:0;padding:0 clamp(22px,3.5vw,44px);height:44px}
+  .track .logo-txt{font-weight:800;font-style:italic;font-size:clamp(1rem,2vw,1.35rem);color:rgba(255,255,255,.62);white-space:nowrap;transition:color .3s}
+  .track .logo-txt:hover{color:var(--gold)}
+  .track > span{height:76px}
+  .track img{display:block;width:auto;height:auto;max-height:62px;max-width:180px;opacity:.72;transition:opacity .3s}
+  @media (max-width:480px){ .track > span{height:60px} .track img{max-height:48px;max-width:140px} }
+  .track img:hover{opacity:1}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* About */
+  .about-wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,26vw,320px);gap:clamp(28px,5vw,64px);align-items:start}
+  .about-photo{position:sticky;top:110px;width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;
+    border:1px solid rgba(255,255,255,.25);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  @media (max-width:760px){
+    .about-wrap{grid-template-columns:1fr}
+    .about-photo{position:static;order:-1;width:min(300px,78%);justify-self:center}
+  }
+  .about-body{display:grid;gap:clamp(28px,5vh,48px);max-width:900px}
+  .about-body p{font-size:clamp(1.05rem,2.2vw,1.45rem);line-height:1.6;color:var(--soft);font-weight:400;max-width:36em}
+  .about-body p b{color:var(--white);font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px clamp(16px,3vw,36px);
+    padding:clamp(18px,3vh,28px) 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+  .stat .num{display:inline-block;direction:ltr;unicode-bidi:isolate;font-weight:800;font-style:italic;font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1;color:var(--gold);
+    font-variant-numeric:tabular-nums}
+  .stat .lbl{display:block;margin-top:.5em;font-size:clamp(.8rem,1.3vw,.92rem);color:var(--soft)}
+
+  /* Contact */
+  .contact-body{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+  .contact-body p{font-size:clamp(1rem,2vw,1.3rem);color:var(--soft);max-width:26em;line-height:1.5}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .cta a{display:inline-flex;align-items:center;gap:.6em;text-decoration:none;font-weight:700;
+    font-size:clamp(.95rem,1.8vw,1.1rem);padding:.95em 1.5em;border-radius:999px;
+    border:1px solid rgba(255,255,255,.25);background:rgba(27,29,33,.45);transition:background-color .3s,color .3s,border-color .3s}
+  .cta a.primary{background:var(--gold);color:#141518;border-color:var(--gold)}
+  .cta a:hover{border-color:var(--gold)}
+  .cta a.primary:hover{background:#ffb347}
+  .cta small{display:block;font-weight:500;font-size:.75em;opacity:.75}
+
+  /* Selected Works head (with photo) */
+  .sel-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .avatar-link{flex-shrink:0;border-radius:50%;display:block}
+  .avatar{display:block;width:clamp(84px,13vw,132px);aspect-ratio:1;border-radius:50%;object-fit:cover;
+    box-shadow:0 10px 30px rgba(0,0,0,.45)}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:clamp(40px,8vh,72px);padding:24px 0 calc(24px + env(safe-area-inset-bottom,0px));
+    border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;
+    font-size:.78rem;color:var(--soft)}
+  footer a{color:var(--soft);text-decoration:none}
+  footer a:hover{color:var(--gold)}
+  .mag{display:inline-block;will-change:transform}
+
+  /* ---------- Arabic (right-to-left) ---------- */
+  .name,.ruler,.marquee{direction:ltr}
+  html[lang="ar"] .hello,html[lang="ar"] .portfolio,html[lang="ar"] .intro,html[lang="ar"] .index a,html[lang="ar"] .chips a,
+  html[lang="ar"] .sec-head h2,html[lang="ar"] .sec-desc,html[lang="ar"] .about-body p,html[lang="ar"] .stat .lbl,
+  html[lang="ar"] .contact-body p,html[lang="ar"] .kf-tag,html[lang="ar"] .watch,html[lang="ar"] .cap,html[lang="ar"] .clients p,
+  html[lang="ar"] footer,html[lang="ar"] .sec-count{font-style:normal;letter-spacing:0}
+  html[lang="ar"] .sec-head h2{font-weight:800;line-height:1.3}
+  html[lang="ar"] .about-body p{line-height:1.9}
+  html[lang="ar"] .intro{line-height:1.9}
+  html[lang="ar"] .kf-tag{left:auto;right:22px}
+  html[lang="ar"] .stats{direction:rtl}
+
+  /* ---------- Small screens ---------- */
+  @media (max-width:480px){
+    .wide .card{width:100%}
+    .tall .card,.tall.big .card{width:calc(50% - var(--gap)/2)}
+    .wide.has-square{flex-wrap:wrap}
+    .wide.has-square .card{width:100%}
+    .wide.has-square .card.square{width:85%}
+    .sel-row{align-items:flex-start}
+    .stats{grid-template-columns:repeat(3,1fr);gap:14px 10px}
+    .stat .num{font-size:1.75rem}
+    .stat .lbl{font-size:.72rem}
+    .topbar > a{font-size:.8rem}
+    .chips{flex:1 1 auto;min-width:0;max-width:none;margin:0 6px}
+    .topbar .lang{min-width:0;padding:.55em .8em}
+    .topbar #topIg{padding:.55em .8em}
+  }
+  /* Phones and tablets: same look, lighter on the processor */
+  @media (hover:none), (max-width:768px){
+    .bg::before,.bg::after{animation:none}
+    .topbar a,.chips,.index a,.cta a{backdrop-filter:none;-webkit-backdrop-filter:none}
+    .topbar a{background:rgba(27,29,33,.85)}
+    .chips{background:rgba(27,29,33,.9)}
+    .tilt{box-shadow:0 0 6px rgba(255,255,255,.25)}
+    .card video{transform:none!important}
+  }
+  @media (hover:none){
+    a.card .watch{opacity:1;background:none;align-items:start;justify-items:end;padding:8px}
+    a.card .watch span{font-size:.6rem;padding:.35em .8em}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
+    #loader{display:none}
+    .ruler{transform:none!important}
+  }
+
+  /* ---------- NFX Timeline theme: calm grey + orange, no glow ---------- */
+  .stage{display:none}
+  @media (max-width:699px){ .hero{padding-bottom:clamp(60px,10vh,110px)} }
+  .name .a{text-shadow:none}
+  .kf-main svg,.ruler .kp path{filter:none}
+  .sq{box-shadow:none}
+  .tilt{border-color:rgba(255,255,255,.16);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+  .card.hot .tilt{border-color:var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .glare{background:radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,.12), transparent 45%)}
+  .ruler{border-bottom-color:#30343b}
+  .topbar a,.chips,.index a{border-color:#30343b}
+  .cta a.primary,.topbar .chips a.on{background:linear-gradient(135deg,#ff7a3d,#ffb347);border-color:#ff7a3d}
+  @media (hover:none), (max-width:768px){ .tilt{box-shadow:0 6px 18px rgba(0,0,0,.35)} }
+
+  /* Top bar door into the add-on */
+  .tb-right{display:flex;gap:8px;flex-shrink:0;pointer-events:none}
+  .tb-right a{flex-shrink:0;white-space:nowrap}
+  .topbar a.tl{color:#ffb347;border-color:rgba(255,122,61,.5)}
+  .topbar a.tl:hover{color:#141518;background:linear-gradient(135deg,#ff7a3d,#ffb347)}
+  .chips{max-width:calc(100% - 380px)}
+  @media (max-width:480px){ .topbar a.tl{display:none} .chips{max-width:none} }
+
+  /* NFX Timeline: the biggest piece, in the middle of the selected works */
+  .tl-show{display:block;width:min(620px,100%);margin:0 auto calc(var(--gap) + clamp(16px,4vh,40px));
+    text-decoration:none;color:inherit;text-align:center}
+  .tl-frame{display:block;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#1b1d21;
+    border:1px solid #30343b;box-shadow:0 18px 50px rgba(0,0,0,.5);transition:border-color .3s,transform .5s var(--ease-out)}
+  .tl-show:hover .tl-frame{border-color:var(--gold);transform:translateY(-4px)}
+  .tl-frame video{width:100%;height:100%;object-fit:cover;display:block}
+  .tl-under{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:clamp(16px,3vh,26px)}
+  .tl-logo{width:clamp(150px,22vw,220px);height:auto}
+  .tl-text{color:var(--soft);font-size:clamp(.9rem,1.5vw,1.02rem);line-height:1.6;max-width:34em}
+  .tl-btn{font-weight:700;padding:.8em 1.4em;border-radius:999px;color:#141518;background:linear-gradient(135deg,#ff7a3d,#ffb347)}
+  html[lang="ar"] .tl-text,html[lang="ar"] .tl-btn{font-style:normal}
+</style>
+<link rel="stylesheet" href="folio.css?v=1">
+</head>
+<body class="loading"><div class="nfx-stroke" aria-hidden="true"></div>
+<script>document.documentElement.classList.add('js')</script>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-inner">
+    <div class="ld-name nfx-logo" role="img" aria-label="NFX Motion"></div>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+    <div class="ld-count" id="ldCount">00</div>
+  </div>
+</div>
+
+<div class="playhead" id="playhead" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"></div>
+<div id="kfLayer" aria-hidden="true"></div>
+
+<nav class="topbar"><div class="tb-in glass">
+  <a class="tb-logo" href="#top" aria-label="NFX Motion" data-cursor="link"><span class="nfx-logo"></span></a>
+  <div class="chips" id="chips" aria-label="Sections"></div>
+  <span class="tb-right">
+    <a class="lang" id="langBtn" href="#" data-cursor="link" lang="ar">عربي</a>
+    <a id="topIg" target="_blank" rel="noopener" data-cursor="link">Instagram</a>
+    <a class="tl" href="nfxtimeline/" data-cursor="link">NFX Timeline</a>
+  </span>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="hero-text">
+  <div class="hello fade d1" data-i18n="hello">Welcome To</div>
+  <h1 class="name has-logo" id="name" aria-label="NFX Motion"><span class="nfx-logo" role="img" aria-label="NFX Motion"></span></h1>
+  <div class="portfolio fade d2" data-i18n="portfolio">Portfolio</div>
+  <p class="intro fade d3" data-i18n-html="intro">Hi, I'm Yaman — known as <em>NFX Motion</em>.<br>
+    Motion Graphics Designer · Video Editor · 3D Animator · AI Filmmaker.</p>
+  <div class="hero-cta fade d3">
+    <a class="btn" href="#selected-works" data-cursor="link" data-i18n="seeWork">See my work</a>
+    <a class="btn btn-ghost" href="#contact" data-cursor="link" data-i18n="contactMe">Contact me</a>
+  </div>
+  </div>
+  <div class="hero-media fade d3"><div class="frame">
+    <video id="reel" src="media/reel.mp4" poster="media/reel.jpg" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Short reel of my work"></video>
+    <button class="loop-btn glass" id="reelBtn" type="button" data-cursor="link"></button>
+  </div></div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="stage-move" id="stageMove">
+      <svg class="paths" id="paths"></svg>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><ol class="index fade d3" id="index" aria-label="Sections"></ol></div>
+
+<div class="wrap intro-reels" id="introReels"></div>
+
+<div class="clients" id="clients" hidden>
+  <p data-i18n="clients">Brands and teams I've worked with</p>
+  <div class="marquee"><div class="track" id="track"></div></div>
+</div>
+
+<div class="wrap">
+  <section id="selected-works" data-title="Selected Works" data-title-ar="أعمال مختارة">
+    <div class="sel-row">
+      <div>
+        <div class="sec-head"><div class="sec-title"><span class="sec-no"></span><h2 data-i18n="selTitle">Selected Works</h2></div></div>
+        <p class="sec-desc" data-i18n="selDesc">A curated collection of videos showcasing some of my favorite projects</p>
+      </div>
+      <a class="avatar-link mag" id="avatarLink" target="_blank" rel="noopener" aria-label="NFX Motion on Instagram" data-cursor="link">
+        <img class="avatar" id="avatarImg" src="/images/avatar.jpg" alt="Yaman" onerror="this.parentNode.remove()">
+      </a>
+    </div>
+    <div class="ruler"></div>
+    <div id="featured" class="block"></div>
+    <a class="tl-show" id="tlShow" href="nfxtimeline/" data-cursor="link">
+      <span class="tl-frame"><video src="/nfxtimeline/media/launch.mp4" poster="/nfxtimeline/media/launch_poster.jpg" muted loop playsinline autoplay preload="metadata"></video></span>
+      <span class="tl-under">
+        <img class="tl-logo" src="nfxtimeline/img/logo.svg" alt="NFX Timeline">
+        <span class="tl-text" data-i18n="tlText">My own Blender add-on: an After Effects style layer timeline inside Blender.</span>
+        <span class="tl-btn" data-i18n="tlBtn">Visit NFX Timeline →</span>
+      </span>
+    </a>
+  </section>
+
+  <div id="sections"></div>
+
+  <section id="about" data-title="About" data-title-ar="عنّي">
+    <div class="sec-head"><div class="sec-title"><span class="sec-no"></span><h2 data-i18n="aboutTitle">About me</h2></div></div>
+    <div class="ruler"></div>
+    <div class="about-wrap">
+      <div class="about-body" id="aboutBody"></div>
+      <img class="about-photo" id="aboutImg" src="/images/avatar.jpg" alt="Yaman" loading="lazy" onerror="this.remove()">
+    </div>
+  </section>
+
+  <section id="contact" data-title="Contact" data-title-ar="تواصل">
+    <div class="sec-head"><div class="sec-title"><span class="sec-no"></span><h2 data-i18n="contactTitle">Let's work together</h2></div></div>
+    <div class="ruler"></div>
+    <div class="contact-body">
+      <p data-i18n="contactText">For projects and collaborations, message me on Instagram or WhatsApp.</p>
+      <div class="cta" id="cta"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 NFX Motion · <a href="nfxtimeline/" data-cursor="link">NFX Timeline</a></span>
+    <a href="#top" data-cursor="link" data-i18n="backTop">Back to top</a>
+  </footer>
+</div>
+
+<script src="works.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var root = document.documentElement;
+  function media(file){ return (window.PREVIEW_MEDIA && PREVIEW_MEDIA[file]) || ('/videos/' + file); }
+
+  /* ================= Language (English / Arabic) ================= */
+  var T = {
+    en: { hello:'Welcome To', portfolio:'Portfolio',
+      intro:'Hi, I\'m Yaman — known as <em>NFX Motion</em>.<br>Motion Graphics Designer · Video Editor · 3D Animator · AI Filmmaker.',
+      clients:'Brands and teams I\'ve worked with', selTitle:'Selected Works',
+      selDesc:'A curated collection of videos showcasing some of my favorite projects',
+      aboutTitle:'About me', contactTitle:'Let\'s work together',
+      contactText:'For projects and collaborations, message me on Instagram or WhatsApp.',
+      backTop:'Back to top', seeWork:'See my work', contactMe:'Contact me', watchFull:'Watch full video', watch:'Watch', soon:'Soon', toggle:'عربي',
+      tlText:'My own Blender add-on: an After Effects style layer timeline inside Blender.', tlBtn:'Visit NFX Timeline →' },
+    ar: { hello:'أهلاً بك في', portfolio:'معرض أعمالي',
+      intro:'مرحباً، أنا يمان — المعروف باسم <em>NFX Motion</em>.<br>مصمم موشن غرافيك · مونتير · مصمم أنيميشن ثلاثي الأبعاد · صانع أفلام بالذكاء الاصطناعي.',
+      clients:'شركات وفرق عملت معها', selTitle:'أعمال مختارة',
+      selDesc:'مجموعة مختارة من الفيديوهات تعرض بعضاً من أعمالي المفضلة',
+      aboutTitle:'عنّي', contactTitle:'لنعمل معاً',
+      contactText:'للمشاريع والتعاون، راسلني على إنستغرام أو واتساب.',
+      backTop:'العودة للأعلى', seeWork:'شاهد أعمالي', contactMe:'تواصل معي', watchFull:'شاهد الفيديو كاملاً', watch:'شاهد', soon:'قريباً', toggle:'English',
+      tlText:'إضافتي الخاصة لبلندر: تايم لاين بطبقات على طريقة After Effects داخل بلندر.', tlBtn:'ادخل إلى NFX Timeline ←' }
+  };
+  var LANG = 'en';
+  try { if (localStorage.getItem('nfx-lang') === 'ar') LANG = 'ar'; } catch(e){}
+  function t(k){ return (T[LANG] && T[LANG][k]) || T.en[k] || ''; }
+  function worksLabel(n){
+    if (LANG !== 'ar') return n + (n === 1 ? ' work' : ' works');
+    return n === 1 ? 'عمل واحد' : n === 2 ? 'عملان' : n <= 10 ? n + ' أعمال' : n + ' عملاً';
+  }
+  function applyStaticLang(){
+    root.lang = LANG; root.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){ el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    var lb = document.getElementById('langBtn');
+    if (lb){ lb.textContent = t('toggle'); lb.lang = LANG === 'ar' ? 'en' : 'ar'; }
+  }
+  applyStaticLang();
+  function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+  function magnet(m){
+    return; // magnetic movement removed
+    if (!finePointer) return;
+    m.addEventListener('mousemove', function(e){
+      var r = m.getBoundingClientRect();
+      m.style.transform = 'translate(' + ((e.clientX - (r.left + r.width / 2)) * .3).toFixed(1) + 'px,' + ((e.clientY - (r.top + r.height / 2)) * .3).toFixed(1) + 'px)';
+    });
+    m.addEventListener('mouseleave', function(){ m.style.transform = ''; });
+  }
+
+  /* ================= Name: letters that roll into another font ================= */
+  var nameEl = document.getElementById('name');
+  (function(){
+    if (!nameEl || nameEl.classList.contains('has-logo')) return;   /* the name is now the NFX Motion logo image */
+    var txt = nameEl.textContent, html = '', i = 0;
+    for (var k = 0; k < txt.length; k++){
+      var c = txt[k];
+      if (c === ' '){ html += '<span class="sp"></span>'; continue; }
+      html += '<span class="ch" aria-hidden="true" style="--i:' + i + '"><span class="a">' + c + '</span><span class="b">' + c + '</span></span>';
+      i++;
+    }
+    nameEl.innerHTML = html;
+    function measure(){
+      var fs = parseFloat(getComputedStyle(nameEl).fontSize) || 1;
+      nameEl.querySelectorAll('.ch').forEach(function(ch){
+        ch.style.setProperty('--wa', (ch.children[0].getBoundingClientRect().width / fs).toFixed(3) + 'em');
+        ch.style.setProperty('--wb', (ch.children[1].getBoundingClientRect().width / fs).toFixed(3) + 'em');
+      });
+      nameEl.classList.add('measured');
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure); else window.addEventListener('load', measure);
+    var letters = Array.prototype.slice.call(nameEl.querySelectorAll('.ch'));
+    function flip(ch, hold){
+      clearTimeout(ch._t); ch.classList.add('on');
+      ch._t = setTimeout(function(){ ch.classList.remove('on'); }, hold);
+    }
+    if (finePointer){
+      // each letter changes on its own when the mouse touches it, then comes back
+      letters.forEach(function(ch){
+        ch.addEventListener('mouseenter', function(){ clearTimeout(ch._t); ch.classList.add('on'); });
+        ch.addEventListener('mouseleave', function(){ flip(ch, 450); });
+      });
+    } else if (!reduce){
+      // touch screens: tapping a letter flips it, and a random letter flips now and then
+      letters.forEach(function(ch){ ch.addEventListener('touchstart', function(){ flip(ch, 900); }, {passive:true}); });
+      setInterval(function(){ flip(letters[Math.floor(Math.random() * letters.length)], 1100); }, 1700);
+    }
+  })();
+
+  /* ================= Section titles: split letters for the rise-in ================= */
+  var KF = '<path d="M1 1H15C15 6.5 9.2 9 8.6 11C9.2 13 15 15.5 15 21H1C1 15.5 6.8 13 7.4 11C6.8 9 1 6.5 1 1Z"/>';
+  function kfSvg(cls){ return '<svg class="' + (cls||'') + '" viewBox="0 0 16 22" aria-hidden="true">' + KF + '</svg>'; }
+  function splitPill(el){
+    var words = el.textContent.split(' '), i = 0;
+    if (LANG === 'ar' || /[\u0600-\u06FF]/.test(el.textContent)){
+      el.innerHTML = words.map(function(w){ return '<span class="w"><span style="--i:' + (i += 3) + '"></span></span>'; }).join(' ');
+      el.querySelectorAll('.w > span').forEach(function(sp, k){ sp.textContent = words[k]; });
+      return;
+    }
+    el.innerHTML = words.map(function(w){
+      return '<span class="w">' + w.split('').map(function(c){ return '<span style="--i:' + (i++) + '">' + c + '</span>'; }).join('') + '</span>';
+    }).join(' ');
+  }
+
+  /* ================= Video cards ================= */
+  var playIO = ('IntersectionObserver' in window && !reduce) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var v = e.target.querySelector('video');
+      if (!v) return;
+      if (e.isIntersecting){ var p = v.play(); if (p) p.catch(function(){}); } else v.pause();
+    });
+  }, {threshold:.15}) : null;
+
+  var revealIO = ('IntersectionObserver' in window && !reduce) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var el = e.target; revealIO.unobserve(el);
+      if (el.tagName === 'SECTION'){ el.classList.add('in'); return; }
+      var sib = Array.prototype.filter.call(el.parentNode.children, function(c){ return c.classList.contains('rv') && !c.classList.contains('in'); });
+      el.style.setProperty('--d', (Math.max(0, sib.indexOf(el)) * 90) + 'ms');
+      el.classList.add('in');
+      setTimeout(function(){ el.classList.add('done'); }, 1500 + Math.max(0, sib.indexOf(el)) * 90);
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -6% 0px'}) : null;
+
+  function parse(line){
+    var p = line.split('|').map(function(s){ return s.trim(); });
+    var o = (p[3]||'').toLowerCase();
+    return { file:p[0]||'', title:p[1]||'', link:p[2]||'', force:(o==='wide'||o==='tall'||o==='square'||o==='big') ? o : '' };
+  }
+  function refresh(block){
+    [block.hero, block.tall, block.wide].forEach(function(g){
+      var visible = Array.prototype.some.call(g.children, function(c){ return !c.classList.contains('spare') && !c.classList.contains('gone'); });
+      g.hidden = !visible;
+      g.classList.toggle('has-square', !!g.querySelector('.card.square:not(.spare)'));
+    });
+    if (block.onChange) block.onChange();
+    if (block.section){
+      var n = block.cards.filter(function(c){ return !c.classList.contains('spare') && !c.classList.contains('gone'); }).length;
+      if (String(n) !== block.section.dataset.count){ block.section.dataset.count = n; block.section.hidden = n === 0; navSoon(); }
+    }
+  }
+  var navT = null;
+  function navSoon(){ clearTimeout(navT); navT = setTimeout(function(){ if (window.__buildNav) window.__buildNav(); }, 120); }
+
+  function makeCard(line, kind, block){
+    var d = parse(line);
+    if (!d.file) return;
+    var hasLink = /^https?:\/\//i.test(d.link);
+    var el = document.createElement(hasLink ? 'a' : 'div');
+    el.className = 'card' + (kind === 'spare' ? ' spare' : '') + (kind === 'soon' ? ' soon empty' : '') +
+                   (d.force === 'square' ? ' square' : '') + (block.reveal ? ' rv' : '');
+    if (hasLink){
+      el.href = d.link; el.target = '_blank'; el.rel = 'noopener';
+      el.setAttribute('aria-label', (d.title || 'Video') + ' — watch full video');
+      el.setAttribute('data-cursor', 'watch');
+    }
+    var t = document.createElement('div'); t.className = 'tilt';
+    var v = document.createElement('video');
+    v.muted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute('muted',''); v.setAttribute('playsinline','');
+    v.preload = 'metadata';
+    t.appendChild(v);
+    var g = document.createElement('div'); g.className = 'glare'; t.appendChild(g);
+    if (hasLink){
+      var w = document.createElement('div'); w.className = 'watch';
+      w.innerHTML = '<span></span>'; w.firstChild.textContent = T[LANG].watchFull; t.appendChild(w);
+    }
+    var cap = document.createElement('div'); cap.className = 'cap';
+    cap.textContent = kind === 'soon' ? T[LANG].soon : d.title;
+    if (kind === 'soon') cap.setAttribute('data-i18n','soon');
+    if (cap.textContent) t.appendChild(cap);
+    el.appendChild(t);
+
+    v.addEventListener('loadedmetadata', function(){
+      el.classList.remove('spare','soon','empty','missing');
+      if (kind === 'soon'){ cap.removeAttribute('data-i18n'); if (d.title) cap.textContent = d.title; else cap.remove(); }
+      var isWide = d.force ? d.force !== 'tall' : v.videoWidth > v.videoHeight * 1.05;
+      var target = d.force === 'big' ? block.hero : isWide ? block.wide : block.tall;
+      if (el.parentNode !== target) target.appendChild(el);
+      refresh(block);
+      if (playIO) playIO.observe(el); else if (!reduce){ var p = v.play(); if (p) p.catch(function(){}); }
+    });
+    v.addEventListener('error', function(){
+      // a video that isn't uploaded yet is simply hidden (visitors never see an empty box)
+      el.classList.add('gone'); refresh(block);
+    });
+    v.src = media(d.file);
+    var startWide = d.force ? d.force !== 'tall' : block.layout === 'landscape';
+    (d.force === 'big' ? block.hero : startWide ? block.wide : block.tall).appendChild(el);
+    if (block.reveal && revealIO) revealIO.observe(el); else el.classList.add('in','done');
+    tiltable(el);
+    if (block.cards) block.cards.push(el);
+  }
+
+  function makeBlock(s, parent, opts){
+    var block = { layout: s.layout || 'landscape', reveal: !!(opts && opts.reveal), cards: [], section: (opts && opts.section) || null };
+    block.tall = document.createElement('div'); block.tall.className = 'group tall' + (s.big ? ' big' : '');
+    block.wide = document.createElement('div'); block.wide.className = 'group wide';
+    block.hero = document.createElement('div'); block.hero.className = 'group hero-row'; parent.appendChild(block.hero);
+    if (block.layout === 'landscape'){ parent.appendChild(block.wide); parent.appendChild(block.tall); }
+    else { parent.appendChild(block.tall); parent.appendChild(block.wide); }
+    (s.videos||[]).forEach(function(l){ makeCard(l,'main',block); });
+    (s.soon||[]).forEach(function(l){ makeCard(l,'soon',block); });
+    (s.spare||[]).forEach(function(l){ makeCard(l,'spare',block); });
+    refresh(block);
+    return block;
+  }
+
+  /* ---- 3D tilt + glare that follows the mouse ---- */
+  function tiltable(card){
+    if (!finePointer || reduce) {
+      card.addEventListener('mouseenter', function(){ card.classList.add('hot'); });
+      card.addEventListener('mouseleave', function(){ card.classList.remove('hot'); });
+      return;
+    }
+    var t = card.querySelector('.tilt');
+    card.addEventListener('mousemove', function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      t.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
+      t.style.setProperty('--ry', ((x - .5) * 14).toFixed(2) + 'deg');
+      t.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+      t.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('mouseenter', function(){ card.classList.add('hot'); });
+    card.addEventListener('mouseleave', function(){
+      card.classList.remove('hot');
+      t.style.setProperty('--rx','0deg'); t.style.setProperty('--ry','0deg');
+    });
+  }
+
+  /* ---- Featured works: same reveal as every section ---- */
+  var featWrap = document.getElementById('featured');
+  if (window.FEATURED){
+    makeBlock(FEATURED, featWrap, {reveal:true, section: document.getElementById('selected-works')});
+    // NFX Timeline is the first and biggest piece of the selected works
+    var tlShow = document.getElementById('tlShow');
+    if (tlShow) featWrap.insertBefore(tlShow, featWrap.firstChild);
+  }
+
+  var holder = document.getElementById('sections');
+  function slug(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+  function countOf(s){ return (s.videos||[]).length; }
+  var secNo = 1;
+  (window.SECTIONS||[]).forEach(function(s){
+    if (!s.title || s.hidden) return;   // "hidden: true" in works.js hides a whole section
+    secNo++;
+    var sec = document.createElement('section');
+    sec.id = slug(s.title); sec.dataset.title = s.title; sec.dataset.titleAr = s.titleAr || s.title; sec.dataset.count = countOf(s);
+    var n = countOf(s);
+    sec.innerHTML = '<div class="sec-head"><div class="sec-title"><span class="sec-no">' +
+      '</span><h2 class="dyn-title"></h2></div><span class="sec-count"></span></div><div class="ruler"></div>';
+    var b = document.createElement('div'); b.className = 'block';
+    sec.appendChild(b); holder.appendChild(sec);
+    makeBlock(s, b, {reveal:true, section: sec});
+  });
+  var selSec = document.getElementById('selected-works');
+  if (window.FEATURED && !selSec.dataset.count) selSec.dataset.count = countOf(FEATURED);
+
+  /* headings, rulers and the section index */
+  var allSecs = Array.prototype.slice.call(document.querySelectorAll('section[data-title]'));
+  allSecs.forEach(function(sec, i){
+    var no = sec.querySelector('.sec-no'); if (no) no.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
+    var r = sec.querySelector('.ruler'); if (r) r.innerHTML = kfSvg('k1') + kfSvg('k2') + kfSvg('kp');
+    if (revealIO) revealIO.observe(sec); else sec.classList.add('in');
+  });
+  var idx = document.getElementById('index'), chips = document.getElementById('chips');
+  function secTitle(sec){ return LANG === 'ar' ? (sec.dataset.titleAr || sec.dataset.title) : sec.dataset.title; }
+  function buildNavText(){
+    var vis = allSecs.filter(function(sec){ return !sec.hidden; });
+    vis.forEach(function(sec, i){ var no = sec.querySelector('.sec-no'); if (no) no.textContent = (i + 1 < 10 ? '0' : '') + (i + 1); });
+    allSecs.forEach(function(sec){
+      var h = sec.querySelector('.sec-head h2');
+      if (h){
+        if (h.classList.contains('dyn-title')) h.textContent = secTitle(sec);
+        else if (h.hasAttribute('data-i18n')) h.textContent = t(h.getAttribute('data-i18n'));
+        splitPill(h);
+      }
+      var cnt = sec.querySelector('.sec-count'); if (cnt && sec.dataset.count) cnt.textContent = worksLabel(+sec.dataset.count);
+    });
+    idx.innerHTML = ''; var on = chips.querySelector('a.on'); var onId = on ? on.dataset.for : ''; chips.innerHTML = '';
+    vis.forEach(function(sec, i){
+      var tt = secTitle(sec), c = sec.dataset.count;
+      var no = (i + 1 < 10 ? '0' : '') + (i + 1);
+      var li = document.createElement('li');
+      li.innerHTML = '<a href="#' + sec.id + '" data-cursor="link"><b>' + no + '</b><span></span>' + (c ? '<i>' + c + '</i>' : '') + '</a>';
+      li.querySelector('span').textContent = tt; idx.appendChild(li);
+      var a = document.createElement('a'); a.href = '#' + sec.id; a.setAttribute('data-cursor','link'); a.dataset.for = sec.id;
+      a.textContent = tt; if (c){ var sp = document.createElement('sup'); sp.textContent = c; a.appendChild(sp); }
+      if (sec.id === onId) a.classList.add('on');
+      chips.appendChild(a);
+    });
+  }
+  buildNavText();
+  window.__buildNav = buildNavText;
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ chips.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0); }); }).observe(idx);
+    var activeIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        chips.querySelectorAll('a').forEach(function(a){
+          var on = a.dataset.for === e.target.id; a.classList.toggle('on', on);
+          if (on && chips.scrollWidth > chips.clientWidth) chips.scrollTo({left: a.offsetLeft - 40, behavior: 'smooth'});
+        });
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    allSecs.forEach(function(s){ activeIO.observe(s); });
+  }
+
+  /* ================= Intro videos (top of the page) ================= */
+  if (window.INTRO && (INTRO.videos || []).length){
+    makeBlock(INTRO, document.getElementById('introReels'), {reveal:true});
+  }
+
+  /* ================= Ruler playhead: moves toward the video you're near ================= */
+  function setPlayhead(sec, x){
+    var r = sec.querySelector('.ruler'); if (!r) return;
+    var w = r.offsetWidth; r.style.setProperty('--px', clamp(x, 0, w).toFixed(1) + 'px');
+  }
+  allSecs.forEach(function(sec){
+    var r = sec.querySelector('.ruler'); if (!r) return;
+    sec.addEventListener('mouseover', function(e){
+      var card = e.target.closest ? e.target.closest('.card') : null;
+      if (!card || !sec.contains(card)) return;
+      var cr = card.getBoundingClientRect(), rr = r.getBoundingClientRect();
+      setPlayhead(sec, cr.left + cr.width / 2 - rr.left);
+    });
+  });
+  if (!finePointer && !reduce){
+    // phones: the playhead follows your scroll through each section
+    var phTick = false;
+    window.addEventListener('scroll', function(){
+      if (phTick) return; phTick = true;
+      requestAnimationFrame(function(){
+        phTick = false;
+        var vh = window.innerHeight;
+        allSecs.forEach(function(sec){
+          var b = sec.getBoundingClientRect();
+          if (b.bottom < 0 || b.top > vh) return;
+          var r = sec.querySelector('.ruler'); if (!r) return;
+          setPlayhead(sec, clamp((vh * .75 - b.top) / b.height, 0, 1) * r.offsetWidth);
+        });
+      });
+    }, {passive:true});
+  }
+
+  /* ================= Hero: square animated with Easy Ease ================= */
+  (function(){
+    var stage = document.getElementById('stage'), move = document.getElementById('stageMove');
+    if (!stage) return;
+    var hero = stage.parentNode;
+    // keyframe positions (fraction of the hero box)
+    var K = [[.1,.2],[.9,.16],[.88,.66],[.12,.62]];   // desktop: around the name (fractions of the hero)
+    var PTS = [];                                       // keyframe positions in pixels
+    var SEG = 1.5, HOLD = .55, CYCLE = (SEG + HOLD) * K.length;
+    var sq = document.createElement('div'); sq.className = 'sq';
+    var ghosts = [];
+    for (var i = 4; i >= 1; i--){ var g = document.createElement('div'); g.className = 'sq-ghost'; g.style.opacity = (.5 - i * .1).toFixed(2); g._lag = i * 4; move.appendChild(g); ghosts.push(g); }
+    move.appendChild(sq);
+    var paths = document.getElementById('paths');
+    var gDot = document.getElementById('gDot'), gTc = document.getElementById('gTc'), miniTl = document.getElementById('miniTl'), miniPh = document.getElementById('miniPh');
+    if (miniTl){ K.forEach(function(_, j){ var d = document.createElement('div'); d.innerHTML = kfSvg(); var sv = d.firstChild; sv.style.left = (j / K.length * 100) + '%'; miniTl.appendChild(sv); }); }
+    var W = 0, H = 0;
+    function layout(){
+      W = hero.offsetWidth; H = hero.offsetHeight;
+      if (W < 700){
+        // phones: a band under the section list, away from the text
+        PTS = [[.14 * W, H - 92], [.86 * W, H - 104], [.82 * W, H - 34], [.18 * W, H - 42]];
+      } else {
+        PTS = K.map(function(k){ return [k[0] * W, k[1] * H]; });
+      }
+      paths.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      paths.innerHTML = '<polygon class="path-line" points="' + PTS.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/><g class="path-dots">' +
+        PTS.map(function(p){ return '<circle r="2.5" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '"/>'; }).join('') + '</g>';
+    }
+    // After Effects "Easy Ease" = cubic-bezier(.33,0,.67,1)
+    function bez(t, a, b){ var u = 1 - t; return 3 * u * u * t * a + 3 * u * t * t * b + t * t * t; }
+    function ease(x){
+      var t = x;
+      for (var n = 0; n < 6; n++){
+        var xt = bez(t, .33, .67) - x;
+        var d = 3 * (1 - t) * (1 - t) * .33 + 6 * (1 - t) * t * (.67 - .33) + 3 * t * t * (1 - .67);
+        if (Math.abs(d) < 1e-6) break; t = clamp(t - xt / d, 0, 1);
+      }
+      return bez(t, 0, 1);
+    }
+    function tc(sec){ function z(n){ return (n < 10 ? '0' : '') + n; } var f = Math.floor((sec % 1) * 25), s2 = Math.floor(sec); return '00:00:' + z(s2 % 60) + ':' + z(f); }
+    var hist = [], t0 = performance.now(), visible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(hero);
+    function frame(now){
+      if (visible){
+        var t = reduce ? 0 : (Math.max(0, now - t0) / 1000) % CYCLE;
+        var seg = Math.min(PTS.length - 1, Math.floor(t / (SEG + HOLD))), lt = t - seg * (SEG + HOLD);
+        var p = clamp(lt / SEG, 0, 1), e = ease(p);
+        var a = PTS[seg], b = PTS[(seg + 1) % PTS.length];
+        var x = a[0] + (b[0] - a[0]) * e, y = a[1] + (b[1] - a[1]) * e;
+        var rot = (seg + e) * 90;
+        var sc = 1 + Math.sin(p * Math.PI) * .12;
+        sq.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+        hist.unshift([x, y, rot]); if (hist.length > 20) hist.pop();
+        ghosts.forEach(function(g){ var h = hist[Math.min(g._lag, hist.length - 1)]; g.style.transform = 'translate3d(' + h[0].toFixed(1) + 'px,' + h[1].toFixed(1) + 'px,0) rotate(' + h[2].toFixed(1) + 'deg)'; });
+        if (gDot){ gDot.setAttribute('cx', (8 + 104 * p).toFixed(1)); gDot.setAttribute('cy', (62 - 54 * e).toFixed(1)); }
+        if (gTc) gTc.textContent = tc(t);
+        if (miniPh) miniPh.style.left = (t / CYCLE * 100).toFixed(2) + '%';
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    layout(); window.addEventListener('resize', layout); window.addEventListener('load', layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    requestAnimationFrame(frame);
+    // a little depth: the stage drifts against the mouse
+    if (finePointer && !reduce){
+      window.addEventListener('mousemove', function(e){
+        var dx = (e.clientX / window.innerWidth - .5) * -24, dy = (e.clientY / window.innerHeight - .5) * -16;
+        move.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+      }, {passive:true});
+    }
+  })();
+
+  /* ================= Scroll-driven motion (one loop) ================= */
+  var playhead = document.getElementById('playhead'), reelLastP = -1;
+  function onFrame(){
+    var vh = window.innerHeight, sy = window.scrollY;
+    var max = document.documentElement.scrollHeight - vh;
+    playhead.style.transform = 'scaleX(' + (max > 0 ? sy / max : 0).toFixed(4) + ')';
+    requestAnimationFrame(onFrame);
+  }
+  requestAnimationFrame(onFrame);
+
+  /* ================= Cursor: easy-ease keyframe + echo ================= */
+  var mouse = {x: -100, y: -100};
+  if (finePointer){
+    root.classList.add('has-cursor');
+    var layer = document.getElementById('kfLayer');
+    var ECHO = 5, ghosts = [], hist = [];
+    for (var gi = ECHO; gi >= 1; gi--){
+      var g = document.createElement('div'); g.className = 'kf kf-ghost';
+      g.innerHTML = kfSvg(); g.style.opacity = (0.42 * (1 - gi / (ECHO + 1))).toFixed(2);
+      g.dataset.lag = gi * 3; layer.appendChild(g); ghosts.push(g);
+    }
+    var main = document.createElement('div'); main.className = 'kf kf-main';
+    main.innerHTML = kfSvg() + '<span class="kf-tag" data-i18n="watch"></span>'; layer.appendChild(main);
+    main.querySelector('.kf-tag').textContent = t('watch');
+    var cx = -100, cy = -100;
+    window.addEventListener('mousemove', function(e){
+      mouse.x = e.clientX; mouse.y = e.clientY; layer.style.opacity = '';
+    }, {passive:true});
+    (function follow(){
+      cx += (mouse.x - cx) * .35; cy += (mouse.y - cy) * .35;
+      main.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      hist.unshift([cx, cy]); if (hist.length > ECHO * 3 + 2) hist.pop();
+      ghosts.forEach(function(g){
+        var p = hist[Math.min(+g.dataset.lag, hist.length - 1)];
+        g.style.transform = 'translate3d(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px,0)';
+      });
+      requestAnimationFrame(follow);
+    })();
+    var modes = ['watch','name','link'];
+    document.addEventListener('mouseover', function(e){
+      var t = e.target.closest ? e.target.closest('[data-cursor], a') : null;
+      var mode = t ? (t.getAttribute('data-cursor') || 'link') : '';
+      modes.forEach(function(m){ main.classList.toggle('m-' + m, m === mode); });
+      ghosts.forEach(function(g){ g.style.visibility = mode === 'name' ? 'hidden' : ''; });
+    });
+    document.addEventListener('mousedown', function(){ main.classList.add('down'); });
+    document.addEventListener('mouseup', function(){ main.classList.remove('down'); });
+    document.addEventListener('mouseout', function(e){ if (!e.relatedTarget) layer.style.opacity = 0; });
+
+  }
+
+  /* ================= Hero reel: plays while it is on screen, with its own pause button ================= */
+  (function(){
+    var v = document.getElementById('reel'), b = document.getElementById('reelBtn'), off = reduce;
+    function icon(){
+      b.innerHTML = v.paused ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
+      b.setAttribute('aria-label', v.paused ? 'Play the reel' : 'Pause the reel');
+    }
+    function go(){ var p = v.play(); if (p) p.catch(function(){}); }
+    v.addEventListener('play', icon); v.addEventListener('pause', icon); icon();
+    b.addEventListener('click', function(){ off = !v.paused; if (off) v.pause(); else go(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ if (es[0].isIntersecting){ if (!off) go(); } else v.pause(); }, {threshold:.2}).observe(v);
+    else if (!off) go();
+  })();
+
+  /* ================= Links, contact, clients, about (from works.js) ================= */
+  var C = window.CONTACT || {};
+  var igUser = (C.instagram || '').replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/\/.*$/,'');
+  var igURL = igUser ? 'https://www.instagram.com/' + igUser : (window.PROFILE_LINK || '');
+  var waDigits = (C.whatsapp || '').replace(/[^\d]/g,'').replace(/^00/,'');
+  var av = document.getElementById('avatarLink');
+  if (av){ if (window.PROFILE_LINK) av.href = PROFILE_LINK; else av.removeAttribute('target'); }
+  if (window.PREVIEW_MEDIA && PREVIEW_MEDIA['avatar.jpg']){
+    document.getElementById('avatarImg').src = PREVIEW_MEDIA['avatar.jpg'];
+    var aImg = document.getElementById('aboutImg'); if (aImg) aImg.src = PREVIEW_MEDIA['avatar-large.jpg'] || PREVIEW_MEDIA['avatar.jpg'];
+  }
+  var topIg = document.getElementById('topIg');
+  if (igURL) topIg.href = igURL; else topIg.remove();
+
+  var cta = document.getElementById('cta');
+  function ctaBtn(label, sub, href, primary){
+    var a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener';
+    a.className = 'mag' + (primary ? ' primary' : ''); a.setAttribute('data-cursor','link');
+    a.innerHTML = '<span><span class="t"></span><small></small></span>';
+    a.querySelector('.t').textContent = label; a.querySelector('small').textContent = sub;
+    cta.appendChild(a); magnet(a);
+  }
+  if (waDigits) ctaBtn('WhatsApp', C.whatsappDisplay || ('+' + waDigits), 'https://wa.me/' + waDigits, true);
+  if (igUser) ctaBtn('Instagram', '@' + igUser, igURL, !waDigits);
+  if (C.email) ctaBtn('Email', C.email, 'mailto:' + C.email, false);
+
+  /* clients marquee */
+  var CL = (window.CLIENTS || []).map(function(l){ var p = l.split('|').map(function(x){ return x.trim(); }); return {name:p[0], logo:p[1]||''}; }).filter(function(c){ return c.name; });
+  if (CL.length){
+    var track = document.getElementById('track'), wrapC = document.getElementById('clients');
+    var items = CL.concat(CL);
+    if (CL.length < 6) items = items.concat(CL, CL);
+    items.forEach(function(c, i){
+      var sp = document.createElement('span');
+      if (i >= CL.length) sp.setAttribute('aria-hidden','true');
+      if (c.logo){
+        var img = document.createElement('img'); img.alt = c.name; img.loading = 'lazy';
+        img.src = (window.PREVIEW_MEDIA && PREVIEW_MEDIA['clients/' + c.logo]) || ('/images/' + c.logo);
+        img.onerror = function(){ var t = document.createElement('span'); t.className = 'logo-txt'; t.textContent = c.name; img.replaceWith(t); };
+        sp.appendChild(img);
+      } else { var t = document.createElement('span'); t.className = 'logo-txt'; t.textContent = c.name; sp.appendChild(t); }
+      track.appendChild(sp);
+    });
+    track.style.setProperty('--marq', Math.max(20, CL.length * 4) + 's');
+    wrapC.hidden = false;
+
+    /* the strip keeps gliding on its own, and also follows the mouse / finger:
+       move right and the logos slide right, move left and they slide left, then it eases back */
+    if (!reduce && window.requestAnimationFrame){
+      var mq = track.parentNode, half = 0, spd = 0, pos = 0, push = 0, lastX = null, lastT = performance.now();
+      var measure = function(){ half = track.scrollWidth / 2; spd = half / Math.max(20, CL.length * 4); };
+      mq.classList.add('js-marq'); measure();
+      window.addEventListener('resize', measure); window.addEventListener('load', measure);
+      track.querySelectorAll('img').forEach(function(im){ im.addEventListener('load', measure); });
+      mq.addEventListener('pointermove', function(e){ if (lastX !== null) push += (e.clientX - lastX) * 0.11; lastX = e.clientX; });
+      mq.addEventListener('pointerleave', function(){ lastX = null; });
+      mq.addEventListener('pointercancel', function(){ lastX = null; });
+      (function glide(t){
+        var dt = Math.min(0.05, (t - lastT) / 1000); lastT = t;
+        if (half > 0){
+          pos += -spd * dt + push; push *= 0.9;
+          pos = ((pos % half) - half) % half;
+          track.style.transform = 'translate3d(' + pos.toFixed(2) + 'px,0,0)';
+        }
+        requestAnimationFrame(glide);
+      })(lastT);
+    }
+  }
+
+  /* about: paragraphs with stat rows between them; numbers count up */
+  var statIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ statIO.unobserve(e.target); countUp(e.target); } }); }, {threshold:.6}) : null;
+  var aboutBody = document.getElementById('aboutBody'), aboutSec = document.getElementById('about');
+  function aboutData(){ return (LANG === 'ar' && window.ABOUT_AR && ABOUT_AR.length) ? ABOUT_AR : (window.ABOUT || []); }
+  function buildAbout(){
+  aboutBody.innerHTML = '';
+  aboutData().forEach(function(item){
+    if (typeof item === 'string'){
+      var p = document.createElement('p'); p.textContent = item; aboutBody.appendChild(p);
+    } else if (item && item.length){
+      var row = document.createElement('div'); row.className = 'stats';
+      item.forEach(function(st){
+        var parts = st.split('|').map(function(x){ return x.trim(); });
+        var d = document.createElement('div'); d.className = 'stat';
+        d.innerHTML = '<span class="num"></span><span class="lbl"></span>';
+        d.querySelector('.num').textContent = parts[0]; d.querySelector('.num').dataset.v = parts[0];
+        d.querySelector('.lbl').textContent = parts[1] || '';
+        row.appendChild(d);
+      });
+      aboutBody.appendChild(row);
+    }
+  });
+  if (statIO) aboutBody.querySelectorAll('.num').forEach(function(n){ statIO.observe(n); });
+  }
+  function countUp(el){
+    var raw = el.dataset.v, m = raw.match(/^([^\d]*)([\d.,]+)(.*)$/);
+    if (!m || reduce){ el.textContent = raw; return; }
+    var target = parseFloat(m[2].replace(/,/g,'')), dec = (m[2].split('.')[1] || '').length, t0 = performance.now(), dur = 1600;
+    (function step(now){
+      var p = clamp((now - t0) / dur, 0, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = m[1] + (target * e).toFixed(dec) + m[3];
+      if (p < 1) requestAnimationFrame(step); else el.textContent = raw;
+    })(t0);
+  }
+  buildAbout();
+  if (!aboutBody.children.length && aboutSec){ aboutSec.hidden = true; }
+
+  /* ================= Language switch ================= */
+  var langBtn = document.getElementById('langBtn');
+  if (langBtn) langBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    LANG = LANG === 'ar' ? 'en' : 'ar';
+    try { localStorage.setItem('nfx-lang', LANG); } catch(err){}
+    applyStaticLang();
+    buildNavText();
+    buildAbout();
+    document.querySelectorAll('.card .watch span').forEach(function(sp){ sp.textContent = t('watchFull'); });
+    window.dispatchEvent(new Event('resize'));
+  });
+
+  /* ================= Intro: count to 100, wipe up, then the name rises ================= */
+  var loader = document.getElementById('loader');
+  function start(){
+    document.body.classList.remove('loading');
+    root.classList.add('ready');
+  }
+  if (reduce || !loader || /\b(wipe-in|vt-run)\b/.test(root.className)){ if (loader) loader.remove(); start(); }
+  else {
+    var bar = document.getElementById('ldBar'), cnt = document.getElementById('ldCount'), t0 = performance.now(), dur = 650;
+    (function tick(now){
+      var p = clamp((now - t0) / dur, 0, 1), e = 1 - Math.pow(1 - p, 3);
+      bar.style.transform = 'scaleX(' + e + ')';
+      var n = Math.round(e * 100); cnt.textContent = n < 10 ? '0' + n : n;
+      if (p < 1) requestAnimationFrame(tick);
+      else {
+        loader.classList.add('done');
+        setTimeout(start, 200);
+        setTimeout(function(){ loader.remove(); }, 800);
+      }
+    })(t0);
+  }
+})();
+</script>
+<script>try{sessionStorage.setItem("nfxFolio","1")}catch(e){}   /* tells the store page to show its way back here */
+try{if(location.hostname==="nfxmotion.com"&&!/^\/preview/.test(location.pathname))navigator.sendBeacon("https://count.nfxmotion.com/hit","home")}catch(e){}</script>
+<script src="nfxtimeline/js/fx.js?v=6"></script>
+</body>
+</html>
